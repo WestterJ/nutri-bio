@@ -112,3 +112,9 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 - `19a`: `pontuarRegistro(r, metas, objetivo, slotsBase)` (usa `pontuar` com origem `diario`; devolve `null` sem calorias ou para Ceia). `19c-score-diario.js`: `scoreRegistro`, `scoreBadge`, `scoreFaixa`, `atualizarScoreRegistro` (campo `#reg-score` do formulário; observa `#modal-registro`). `04-diario.js`: coluna Score (9ª) e cartão "Score Médio" (`#kpi-cards`, 5 cartões).
 - `05-ia-refeicao.js`: `chamarNutriGemini` repete até 3 vezes em 500/502/503/504 para `refeicao_texto` e `refeicao_foto`.
 - `99-main.js`: guarda de versão (`<meta name="app-version">` x `APP_VERSION`; limpa caches/service worker e recarrega uma vez). `service-worker.js`: instalação com `cache:'reload'` e busca com `cache:'no-cache'`. `19b`: auxiliar `on()` (elemento ausente não derruba os outros botões; erro vira aviso).
+
+## V54 — sugestões para elevar o score
+- `19a`: `sugerirMelhorias(r, metas, objetivo, slotsBase, habitos)` → `{ base, sugestoes[], dicas[], projecao }` (até 3 sugestões: 1 troca de fritura por cozido/assado + 1 alimento do catálogo por categoria proteína/carboidrato/vegetal, em quantidade padrão, ganho ≥ 3 pontos medido sobre o registro original). Entre candidatos com ganho ≥ 60% do melhor da categoria, prioriza hábitos (`habitosCat`: aparece ≥ 3 vezes nos últimos 60 dias), depois itens do plano (`IDS_PLANO`). Rótulos: `habito`, `plano`, `geral`. `projecao` = score com todas as adições juntas. Os números do score não mudaram.
+- `19c-score-diario.js`: seção "O que melhorar" em `#reg-score` (score previsto por item, botões Adicionar/Trocar que preenchem alimentos e macros do formulário e recalculam).
+- Nomes do catálogo ajustados (ex.: "Peito de frango grelhado", "Whey isolado" + unidade "scoop de 30 g").
+- CSS: tabela do Diário no desktop mais compacta (min 1080 px) com coluna Ações fixa à direita.

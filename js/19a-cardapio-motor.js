@@ -32,26 +32,26 @@
   // id: [nome, grupo, unidade, passo, quantidade padrão, kcal, prot, carb, gord, referência da quantidade (100 = por 100 g/mL; 1 = por unidade), vermelha?]
   const GRUPOS = { prot: 'Carnes, peixes e ovos', lat: 'Laticínios e whey', carb: 'Carboidratos', leg: 'Leguminosas', veg: 'Frutas e vegetais', ext: 'Gorduras, sementes e extras', out: 'Outros (vida real)' };
   const CAT = {
-    frango: ['Frango grelhado (peito)', 'prot', 'g', 10, 120, 159, 32, 0, 2.5, 100], patinho: ['Patinho grelhado', 'prot', 'g', 10, 120, 219, 35.9, 0, 7.3, 100, 1],
+    frango: ['Peito de frango grelhado', 'prot', 'g', 10, 120, 159, 32, 0, 2.5, 100], patinho: ['Patinho grelhado', 'prot', 'g', 10, 120, 219, 35.9, 0, 7.3, 100, 1],
     contra: ['Contrafilé grelhado', 'prot', 'g', 10, 120, 278, 32, 0, 16, 100, 1], moida: ['Carne moída refogada', 'prot', 'g', 10, 100, 192, 25, 0, 10, 100, 1],
     panela: ['Carne de panela magra', 'prot', 'g', 10, 120, 200, 28.3, 0, 8.8, 100, 1], lombo: ['Lombo suíno assado', 'prot', 'g', 10, 100, 200, 32, 0, 7.5, 100],
-    peixe: ['Peixe grelhado (tilápia)', 'prot', 'g', 10, 120, 128, 25, 0, 2.5, 100], coxa: ['Coxa e sobrecoxa assadas sem pele', 'prot', 'g', 10, 150, 180, 22, 0, 9.8, 100],
+    peixe: ['Tilápia grelhada', 'prot', 'g', 10, 120, 128, 25, 0, 2.5, 100], coxa: ['Coxa e sobrecoxa assadas sem pele', 'prot', 'g', 10, 150, 180, 22, 0, 9.8, 100],
     atum: ['Atum em água', 'prot', 'g', 10, 80, 118, 25, 0, 1, 100], frangoDesf: ['Frango desfiado', 'prot', 'col. sopa', 1, 2, 33, 6.2, 0, 0.75, 1],
     carneDesf: ['Carne desfiada', 'prot', 'col. sopa', 1, 4, 40, 6, 0, 1.75, 1, 1], espetinho: ['Espetinho de carne magra', 'prot', 'un', 1, 1, 170, 26, 0, 7, 1, 1],
     almondega: ['Almôndega média', 'prot', 'un', 1, 3, 77, 7.3, 2.7, 4, 1, 1], ovo: ['Ovo', 'prot', 'un', 1, 2, 72, 6.3, 0.4, 5, 1],
-    queijoFresco: ['Queijo fresco (fatia de 30 g)', 'lat', 'fatia', 1, 1, 80, 5.4, 1, 6, 1], mucarela: ['Muçarela', 'lat', 'fatia', 1, 1, 60, 4.3, 0.5, 4.5, 1],
-    coalho: ['Queijo coalho (espetinho)', 'lat', 'un', 1, 1, 150, 10, 1, 11, 1], requeijao: ['Requeijão light', 'lat', 'col. sobremesa', 1, 1, 22, 1.2, 1, 1.5, 1],
+    queijoFresco: ['Queijo fresco', 'lat', 'fatia de 30 g', 1, 1, 80, 5.4, 1, 6, 1], mucarela: ['Muçarela', 'lat', 'fatia', 1, 1, 60, 4.3, 0.5, 4.5, 1],
+    coalho: ['Espetinho de queijo coalho', 'lat', 'un', 1, 1, 150, 10, 1, 11, 1], requeijao: ['Requeijão light', 'lat', 'col. sobremesa', 1, 1, 22, 1.2, 1, 1.5, 1],
     reqZero: ['Requeijão zero lactose light', 'lat', 'col. sopa', 1, 1, 30, 1.6, 1.4, 2, 1], iogDesn: ['Iogurte desnatado natural', 'lat', 'pote', 0.5, 1, 80, 6, 10, 0.5, 1],
-    iogGrego: ['Iogurte grego (100 g)', 'lat', 'pote', 0.5, 1, 100, 8, 6, 5, 1], coalhada: ['Coalhada triplo zero', 'lat', 'xícara', 0.5, 1, 70, 8, 8, 0, 1],
-    leite: ['Leite desnatado', 'lat', 'mL', 50, 200, 35, 3.4, 5, 0.1, 100], whey: ['Whey isolado (scoop de 30 g)', 'lat', 'scoop', 0.5, 0.5, 110, 27, 1, 0.4, 1],
-    arroz: ['Arroz cozido (branco ou integral)', 'carb', 'g', 10, 100, 128, 2.6, 27, 0.5, 100], mandioca: ['Mandioca cozida', 'carb', 'g', 10, 100, 125, 0.6, 30, 0.3, 100],
+    iogGrego: ['Iogurte grego', 'lat', 'pote de 100 g', 0.5, 1, 100, 8, 6, 5, 1], coalhada: ['Coalhada triplo zero', 'lat', 'xícara', 0.5, 1, 70, 8, 8, 0, 1],
+    leite: ['Leite desnatado', 'lat', 'mL', 50, 200, 35, 3.4, 5, 0.1, 100], whey: ['Whey isolado', 'lat', 'scoop de 30 g', 0.5, 0.5, 110, 27, 1, 0.4, 1],
+    arroz: ['Arroz cozido', 'carb', 'g', 10, 100, 128, 2.6, 27, 0.5, 100], mandioca: ['Mandioca cozida', 'carb', 'g', 10, 100, 125, 0.6, 30, 0.3, 100],
     batata: ['Batata inglesa cozida', 'carb', 'g', 10, 120, 77, 2, 17.5, 0.1, 100], batataDoce: ['Batata-doce cozida', 'carb', 'g', 10, 120, 77, 1.2, 18.3, 0.1, 100],
     macarrao: ['Macarrão cozido', 'carb', 'g', 10, 80, 156, 5.4, 31, 0.8, 100], milho: ['Milho refogado', 'carb', 'g', 10, 100, 110, 3.2, 19, 2.5, 100],
     paoFrances: ['Pão francês', 'carb', 'un', 0.5, 1, 150, 4.8, 29, 1.8, 1], paoForma: ['Pão de forma sem açúcar', 'carb', 'fatia', 1, 1, 65, 2.1, 12, 0.9, 1], paoInt: ['Pão integral', 'carb', 'fatia', 1, 1, 62, 2.6, 11, 1, 1],
     tapiocaGoma: ['Goma de tapioca', 'carb', 'col. sopa', 1, 2, 50, 0, 12.4, 0, 1], peta: ['Peta', 'carb', 'un', 1, 4, 25, 0.25, 4.5, 0.6, 1], rap10: ['Rap 10', 'carb', 'un', 1, 1, 130, 3.5, 24, 2.5, 1],
     aveiaFlocos: ['Aveia em flocos finos', 'carb', 'col. sopa', 1, 1, 39, 1.4, 6.7, 0.8, 1], farelo: ['Farelo de aveia', 'carb', 'col. sopa', 1, 1, 25, 1.7, 6.6, 0.7, 1], panqueca: ['Panqueca de aveia salgada', 'carb', 'un', 1, 1, 150, 9, 8, 7.8, 1],
     feijao: ['Feijão carioca cozido', 'leg', 'g', 10, 86, 76, 4.8, 13.7, 0.5, 100], grao: ['Grão-de-bico cozido', 'leg', 'g', 10, 45, 164, 8.7, 27, 2.4, 100], lentilha: ['Lentilha cozida', 'leg', 'g', 10, 60, 116, 8.3, 20, 0.7, 100],
-    fruta: ['Fruta (1 porção)', 'veg', 'porção', 0.5, 1, 60, 0.8, 15, 0.2, 1], banana: ['Banana', 'veg', 'un', 0.5, 1, 60, 0.8, 15.5, 0.2, 1], maca: ['Maçã pequena', 'veg', 'un', 0.5, 1, 55, 0.2, 14.8, 0.2, 1],
+    fruta: ['Fruta', 'veg', 'porção', 0.5, 1, 60, 0.8, 15, 0.2, 1], banana: ['Banana', 'veg', 'un', 0.5, 1, 60, 0.8, 15.5, 0.2, 1], maca: ['Maçã pequena', 'veg', 'un', 0.5, 1, 55, 0.2, 14.8, 0.2, 1],
     salada: ['Salada crua e cozida', 'veg', 'g', 10, 150, 27, 1.7, 5.3, 0.2, 100], legumes: ['Legumes cozidos', 'veg', 'g', 10, 150, 27, 1, 5.3, 0.2, 100],
     azeiteSob: ['Azeite extra virgem', 'ext', 'col. sobremesa', 1, 1, 70, 0, 0, 8, 1], azeiteCha: ['Fio de azeite', 'ext', 'col. chá', 1, 1, 36, 0, 0, 4, 1], mix: ['Mix funcional', 'ext', 'col. sopa', 1, 1, 62, 2.6, 3.5, 4.8, 1],
     chia: ['Chia', 'ext', 'col. sopa', 0.5, 1, 49, 1.7, 4.2, 3.1, 1], cacau: ['Cacau em pó 50%', 'ext', 'col. chá', 1, 1, 8, 0.6, 1, 0.4, 1], geleia: ['Geleia 100% fruta', 'ext', 'col. sopa', 1, 1, 40, 0.1, 10, 0, 1],
@@ -189,6 +189,84 @@
     const alvos = alvosDoDia(metas || {}, ativos);
     return pontuar({ slot, alimentos: r.alimentos, kcal, prot: r.proteinas, carb: r.carboidratos, gord: r.gorduras, origem: 'diario' }, { objetivo: objetivo || 'manutencao', alvos });
   }
+
+  // ---------- V54: sugestões simples para elevar o score de uma refeição lançada ----------
+  // Palavras-chave (texto normalizado) que indicam que o alimento do catálogo já aparece no texto do registro.
+  const CAT_KW = {
+    frango: /\bfrango|peito de frango\b/, patinho: /\bpatinho\b/, contra: /\bcontra ?file\b/, moida: /\bcarne moida\b/, panela: /\bcarne de panela\b/, lombo: /\blombo\b/, peixe: /\b(peixe|tilapia|merluza)\b/, coxa: /\b(coxa|sobrecoxa)\b/, atum: /\batum\b/,
+    ovo: /\b(ovos?|omelete)\b/, queijoFresco: /\bqueijo fresco|minas|ricota\b/, mucarela: /\bmucarela\b/, coalho: /\bcoalho\b/, iogDesn: /\biogurte\b/, iogGrego: /\biogurte grego\b/, coalhada: /\bcoalhada\b/, leite: /\bleite\b/, whey: /\b(whey|proteina em po)\b/,
+    arroz: /\barroz\b/, mandioca: /\b(mandioca|aipim|macaxeira)\b/, batata: /\bbatata( inglesa)?\b/, batataDoce: /\bbatata doce\b/, macarrao: /\b(macarrao|massa)\b/, milho: /\bmilho\b/, paoFrances: /\bpao frances\b/, paoForma: /\bpao de forma\b/, paoInt: /\bpao integral\b/,
+    feijao: /\bfeijao\b/, grao: /\bgrao de bico\b/, lentilha: /\blentilha\b/, fruta: /\b(frutas?|mamao|manga|morango|uva|laranja|kiwi|abacaxi|pera|goiaba|melancia|melao)\b/, banana: /\bbanana\b/, maca: /\bmaca\b/, salada: /\b(salada|alface|tomate|rucula|repolho|pepino)\b/, legumes: /\b(legumes?|brocolis|cenoura|abobrinha|chuchu|vagem|couve|abobora|berinjela)\b/,
+    aveiaFlocos: /\baveia\b/, tapiocaGoma: /\btapioca\b/
+  };
+  const CATEGORIA = { prot: 'prot', lat: 'prot', carb: 'carb', leg: 'carb', veg: 'veg' };
+  const CATEG_NOME = { prot: 'proteína', carb: 'carboidrato', veg: 'fruta ou vegetal' };
+  // ids de alimentos que aparecem nas opções do plano da nutricionista
+  let _idsPlano = null;
+  const IDS_PLANO = () => { if (_idsPlano) return _idsPlano; const s = new Set(); Object.values(ING).forEach(i => (i[1] || []).forEach(it => s.add(it.id))); return (_idsPlano = s); };
+  // quantas vezes cada alimento do catálogo aparece nos registros dos últimos `dias` dias
+  function habitosCat(registros, hoje, dias) {
+    const ini = somaDias(hoje, -(dias || 60)), cont = {};
+    (registros || []).forEach(r => {
+      if (!r || !r.alimentos || String(r.data) < ini || String(r.data) > hoje) return;
+      const t = norm(r.alimentos);
+      Object.keys(CAT_KW).forEach(id => { if (CAT_KW[id].test(t)) cont[id] = (cont[id] || 0) + 1; });
+    });
+    return cont;
+  }
+  // "Mandioca frita" → "Mandioca cozida"; "Frango frito" → "Frango assado". Só troca "<alimento> frit[oa]s?".
+  function trocarFritura(texto) {
+    return String(texto || '').replace(/([A-Za-zÀ-ÿ]+)(\s+)(frit)([oa])(s?)/gi, (m, nome, esp, _f, g, pl) => {
+      const cozido = /^(mandioca|aipim|macaxeira|batatas?|bananas?|ovos?|legumes?|inhame)$/i.test(nome);
+      return nome + esp + (cozido ? 'cozid' : 'assad') + g + pl;
+    });
+  }
+  const juntar = (txt, add) => (String(txt || '').trim() ? String(txt).trim() + ' + ' : '') + add;
+  function aplicarItem(r, s) {
+    return Object.assign({}, r, { alimentos: juntar(r.alimentos, s.texto), calorias: num(r.calorias) + s.dKcal, proteinas: num(r.proteinas) + s.dProt, carboidratos: num(r.carboidratos) + s.dCarb, gorduras: num(r.gorduras) + s.dGord });
+  }
+  function sugerirMelhorias(r, metas, objetivo, slotsBase, habitos) {
+    const base = pontuarRegistro(r, metas, objetivo, slotsBase); if (!base) return null;
+    const hab = habitos || {}, planoIds = IDS_PLANO(), t = norm(r.alimentos);
+    const sc = x => { const p = pontuarRegistro(x, metas, objetivo, slotsBase); return p ? p.score : 0; };
+    const sugestoes = []; let atual = r;
+    // 1) trocar fritura por preparo cozido/assado
+    const novoTxt = trocarFritura(r.alimentos);
+    if (novoTxt !== r.alimentos) {
+      const r2 = Object.assign({}, r, { alimentos: novoTxt }), n = sc(r2);
+      if (n > base.score) { sugestoes.push({ tipo: 'trocar', texto: novoTxt, novoAlimentos: novoTxt, novoScore: n, ganho: n - base.score, nome: 'Trocar a fritura por cozido/assado' }); atual = r2; }
+    }
+    // 2) acrescentar alimentos do catálogo (um por categoria), medindo o ganho sobre o registro original
+    const jaTem = id => CAT_KW[id] && CAT_KW[id].test(t);
+    const cands = [];
+    Object.keys(CAT).forEach(id => {
+      const c = catInfo(id), cat = CATEGORIA[c.grupo]; if (!cat || jaTem(id) || c.vermelha) return;
+      if (['frangoDesf', 'carneDesf', 'espetinho', 'almondega', 'requeijao', 'reqZero', 'coalho', 'panqueca'].includes(id)) return;
+      const m = macrosItens([{ id, q: c.padrao }]); if (m.kcal <= 0) return;
+      const s = { tipo: 'adicionar', id, q: c.padrao, un: c.un, nome: c.nome, categoria: cat, texto: `${c.nome} (${fmtQ(c.padrao)} ${c.un})`, dKcal: Math.round(m.kcal), dProt: Math.round(m.prot * 10) / 10, dCarb: Math.round(m.carb * 10) / 10, dGord: Math.round(m.gord * 10) / 10 };
+      const n = sc(aplicarItem(r, s)), ganho = n - base.score; if (ganho < 3) return;
+      const freq = hab[id] || 0;
+      cands.push(Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (planoIds.has(id) ? 'plano' : 'geral') }));
+    });
+    const porCat = {};
+    cands.forEach(c => { (porCat[c.categoria] = porCat[c.categoria] || []).push(c); });
+    const escolhidos = Object.keys(porCat).map(cat => {
+      const l = porCat[cat], melhor = Math.max(...l.map(c => c.ganho)), ok = l.filter(c => c.ganho >= Math.max(3, melhor * 0.6));
+      ok.sort((a, b) => (b.origem === 'habito') - (a.origem === 'habito') || (b.origem !== 'geral') - (a.origem !== 'geral') || b.freq - a.freq || b.ganho - a.ganho);
+      return ok[0];
+    }).sort((a, b) => b.ganho - a.ganho);
+    escolhidos.forEach(c => { if (sugestoes.length < 3) sugestoes.push(c); });
+    // 3) dicas sem botão
+    const an = analisarTexto(r.alimentos), alvos = alvosDoDia(metas || {}, Array.from(new Set([...(slotsBase && slotsBase.length ? slotsBase : ['cafe', 'almoco', 'lancheT', 'jantar']), SLOT_POR_REFEICAO[r.refeicao]]))), alvo = alvos[SLOT_POR_REFEICAO[r.refeicao]], tol = TOL[objetivo] || TOL.manutencao;
+    const dicas = [];
+    if (alvo && alvo.kcal && (num(r.calorias) - alvo.kcal) / alvo.kcal > tol.alto) dicas.push('Reduza a porção do item mais calórico: as calorias passaram do esperado para esta refeição.');
+    if (an.flags.some(f => f.cod === 'doce')) dicas.push('Troque o doce por uma fruta.');
+    if (an.flags.some(f => f.cod === 'ultra')) dicas.push('Troque o ultraprocessado (presunto, embutidos etc.) por ovo, frango ou queijo fresco.');
+    if (an.flags.some(f => f.cod === 'frito') && novoTxt === r.alimentos) dicas.push('Prefira assado, cozido ou grelhado no lugar do frito.');
+    // projeção com todas as sugestões aplicadas juntas
+    let proj = atual; sugestoes.filter(s => s.tipo === 'adicionar').forEach(s => { proj = aplicarItem(proj, s); });
+    return { base: base.score, sugestoes, dicas, projecao: sc(proj) };
+  }
   const faixa = s => s >= 80 ? 'Ótima' : s >= 60 ? 'Boa' : s >= 40 ? 'Regular' : 'Fraca';
 
   // ---------- candidatos ----------
@@ -303,5 +381,5 @@
   const montarPoolsCache = { pools: null };
   function prepararPools(registros, hoje) { montarPoolsCache.pools = montarPools(registros, hoje); return montarPoolsCache.pools; }
 
-  root.CardapioMotor = { pontuarRegistro, CAT, GRUPOS, catInfo, macrosItens, textoItens, SLOTS, SLOT_POR_ID, SLOT_POR_REFEICAO, TOL, norm, dataStr, parseData, somaDias, dow, mulberry32, analisarTexto, alvosDoDia, pontuar, faixa, candidatosHistorico, montarPools, prepararPools, gerarSemana, resumoDia, resumoSemana, alternativas, plano: PLANO };
+  root.CardapioMotor = { pontuarRegistro, sugerirMelhorias, habitosCat, trocarFritura, aplicarItem, CAT, GRUPOS, catInfo, macrosItens, textoItens, SLOTS, SLOT_POR_ID, SLOT_POR_REFEICAO, TOL, norm, dataStr, parseData, somaDias, dow, mulberry32, analisarTexto, alvosDoDia, pontuar, faixa, candidatosHistorico, montarPools, prepararPools, gerarSemana, resumoDia, resumoSemana, alternativas, plano: PLANO };
 })(typeof window !== 'undefined' ? window : globalThis);
