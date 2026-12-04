@@ -1,5 +1,6 @@
 // 12-metas.js — Aba Metas: formulário, salvar e sugestão de metas pelo objetivo
 "use strict";
+(self.__mods=self.__mods||{})['12-metas.js']='V57';
 
   function carregarMetasForm() {
     $('#meta-peso').value = state.metas.peso || 78.8;

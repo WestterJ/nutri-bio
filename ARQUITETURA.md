@@ -130,3 +130,7 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 - Sugestões por refeição: `habitosCat(registros, hoje, dias, refeicao)` conta só lançamentos da mesma refeição; `IDS_PLANO_SLOT(slot)` (lanche da tarde inclui as opções do café; jantar, as do almoço). Só é sugerido o que você já come nessa refeição (≥3 = "habito", 1–2 = "ja") ou o plano usa nela. Salada, legumes e leguminosas só em almoço/jantar; não sugere outro pão se já há pão/tapioca/peta/rap.
 - `19c`: "O que melhorar" e "Por quê?" são `<details>` recolhidos por padrão (estado lembrado enquanto o modal está aberto).
 - CSS: ≥1280 px a tabela do Diário não força largura mínima (sem rolagem; Ações no fluxo normal); abaixo disso, Ações fixa à direita.
+
+## V57
+- Anti-versão-mista: `index.html` carrega `js/*.js?v=V57` e `css/app.css?v=V57` (ao trocar de versão, atualizar também os `?v=`), o service worker pré-carrega com `?v=APP_VERSION`; cada js carimba `self.__mods[arquivo] = 'V57'` e `99-main.js` recarrega 1x (limpando cache) se algum arquivo for de outra versão, avisando quais se persistir.
+- CSS: `#kpi-cards` em grade de 12 colunas (4 cartões + 3 de score ocupando a largura); tabela do Diário compacta (fonte menor, Refeição e Observação quebram linha, Ações empilhadas), sem rolagem a partir de ~1280 px; Ações fixa à direita quando ainda houver rolagem.

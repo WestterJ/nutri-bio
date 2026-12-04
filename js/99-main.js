@@ -1,5 +1,6 @@
 // 99-main.js — Inicialização: sessão Supabase, carga de dados, bloqueio da tela e registro do service worker
 "use strict";
+(self.__mods=self.__mods||{})['99-main.js']='V57';
 
   (async function initSupabaseSession(){
     if (!supabaseConfig.url || !supabaseConfig.key || !window.supabase) return;
@@ -63,5 +64,20 @@ try { document.title = 'Diário Nutricional ' + APP_VERSION; const v = document.
       } catch (_) { /* segue para recarregar mesmo assim */ }
       location.reload();
     })();
+  } catch (_) { /* nunca impede o app de abrir */ }
+})();
+
+// V57: cada arquivo js carimba a sua versão; se algum for de outra (upload parcial / cache do GitHub Pages), recarrega 1x limpando o cache e, se persistir, avisa quais arquivos estão velhos.
+(function () {
+  try {
+    const velhos = Object.entries(self.__mods || {}).filter(([, v]) => v !== APP_VERSION).map(([n, v]) => n + ' (' + v + ')');
+    const faltam = ['04-diario.js', '19a-cardapio-motor.js', '19c-score-diario.js'].filter(n => !(self.__mods || {})[n]);
+    const lista = velhos.concat(faltam.map(n => n + ' (sem versão)'));
+    if (!lista.length) return;
+    const chave = 'nutri_mods_' + APP_VERSION;
+    if (!sessionStorage.getItem(chave)) {
+      sessionStorage.setItem(chave, '1');
+      (async () => { try { if (navigator.serviceWorker) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (_) {} location.reload(); })();
+    } else { showToast('Arquivos de versões diferentes no site: ' + lista.join(', ') + '. Publique todos os arquivos do pacote e recarregue.'); console.warn('Arquivos fora da versão', APP_VERSION, lista); }
   } catch (_) { /* nunca impede o app de abrir */ }
 })();

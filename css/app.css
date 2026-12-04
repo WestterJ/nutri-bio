@@ -206,20 +206,26 @@
   html.dark .cd-item { border-color: #475569; } html.dark .cd-modo { background: #1e293b; border-color: #475569; color: #e2e8f0; }
   html.dark .cd-modo[aria-pressed="true"] { background: #0a5cad; color: #fff; }
 
-/* V54: tabela do Diário no desktop (com menu lateral sobra pouca largura) — mais compacta, Ações sempre visível à direita */
+/* V57: cartões do topo do Diário (4 + 3) e tabela do Diário compacta no desktop */
+#kpi-cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+#kpi-cards > * { grid-column: span 12; min-width: 0; }
+@media (min-width: 560px) { #kpi-cards > * { grid-column: span 6; } }
+@media (min-width: 1024px) { #kpi-cards > *:nth-child(-n+4) { grid-column: span 3; } #kpi-cards > *:nth-child(n+5) { grid-column: span 4; } }
 @media (min-width: 701px) {
-  .tabela-cards--diario { min-width: 1080px !important; }
-  .tabela-cards--diario th, .tabela-cards--diario td { padding: .5rem .5rem !important; }
-  .tabela-cards--diario td:nth-child(3) { min-width: 14rem; max-width: 20rem; }
-  .tabela-cards--diario td:nth-child(10) { min-width: 9rem; max-width: 14rem; white-space: normal; overflow-wrap: anywhere; }
-  .tabela-cards--diario th:last-child, .tabela-cards--diario td:last-child { position: sticky; right: 0; background: #fff; box-shadow: -6px 0 8px -6px rgba(15,23,42,.18); z-index: 2; }
+  .tabela-cards--diario { min-width: 0 !important; width: 100%; font-size: .8125rem; }
+  .tabela-cards--diario th, .tabela-cards--diario td { padding: .4rem .4rem !important; }
+  .tabela-cards--diario th { font-size: .68rem; line-height: 1.15; }
+  .tabela-cards--diario td:nth-child(2) { white-space: normal !important; min-width: 6.5rem; max-width: 8rem; }
+  .tabela-cards--diario td:nth-child(2) select { white-space: normal; max-width: 7.5rem; font-size: .8125rem; }
+  .tabela-cards--diario td:nth-child(3) { min-width: 10rem; max-width: 22rem; }
+  .tabela-cards--diario td:nth-child(10) { min-width: 7rem; max-width: 14rem; white-space: normal !important; overflow-wrap: anywhere; font-size: .7rem; }
+  .tabela-cards--diario td:last-child { white-space: normal !important; min-width: 4.8rem; }
+  .tabela-cards--diario td:last-child button { display: block; width: 100%; margin: 0 0 .2rem 0 !important; }
+}
+@media (min-width: 701px) and (max-width: 1100px) { .tabela-cards--diario { min-width: 980px !important; } }
+/* quando ainda sobrar rolagem horizontal, a coluna Ações fica fixa à direita */
+@media (min-width: 701px) and (max-width: 1320px) {
+  .tabela-cards--diario th:last-child, .tabela-cards--diario td:last-child { position: sticky; right: 0; z-index: 2; background: #fff; box-shadow: -6px 0 8px -6px rgba(15,23,42,.18); }
   .tabela-cards--diario thead th:last-child { background: #003a70; z-index: 11; }
   html.dark .tabela-cards--diario td:last-child { background: #1e293b; }
-}
-
-/* V56: em telas largas (com o menu lateral aberto) a tabela do Diário cabe sem rolagem horizontal */
-@media (min-width: 1280px) {
-  .tabela-cards--diario { min-width: 0 !important; }
-  .tabela-cards--diario th:last-child, .tabela-cards--diario td:last-child { position: static; box-shadow: none; }
-  .tabela-cards--diario td:last-child .btn-acoes, .tabela-cards--diario td:last-child { white-space: nowrap; }
 }

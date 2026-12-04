@@ -1,5 +1,6 @@
 // 13-sync-supabase.js — Sincronização Supabase: leitura, gravação condicional, conflitos, polling e sessão do usuário
 "use strict";
+(self.__mods=self.__mods||{})['13-sync-supabase.js']='V57';
 
   // --- Supabase: login por e-mail/senha e sincronização automática protegida por RLS ---
   function readSupabaseForm() {

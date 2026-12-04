@@ -9,7 +9,7 @@ const APP_SHELL = [
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.all(APP_SHELL.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error('Falha ao baixar ' + u); return cache.put(u, r); })))).then(() => self.skipWaiting())); // V53: cache:'reload' ignora o cache HTTP (evita HTML antigo com JS novo)
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => Promise.all(APP_SHELL.map(u => (/\.(js|css)$/.test(u) ? u + '?v=' + self.APP_VERSION : u)).map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error('Falha ao baixar ' + u); return cache.put(u, r); })))).then(() => self.skipWaiting())); // V53: cache:'reload' ignora o cache HTTP (evita HTML antigo com JS novo)
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('diario-nutricional-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
@@ -26,5 +26,5 @@ self.addEventListener('fetch', event => {
       caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
     }
     return response;
-  }).catch(() => caches.match(request).then(cached => cached || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
+  }).catch(() => caches.match(request, { ignoreSearch: true }).then(cached => cached || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
 });
