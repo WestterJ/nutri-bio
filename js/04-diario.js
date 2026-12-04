@@ -75,6 +75,7 @@
   $('#filtro-data-fim').addEventListener('change', () => refreshAll());
 
   function renderKPIs() {
+    if (window.scoreResetCache) window.scoreResetCache();
     const filtered = getFilteredRegistros();
     const totalReg = filtered.length;
     const uniqueDates = new Set(filtered.map(r => r.data));
@@ -118,6 +119,7 @@
         <div class="text-2xl font-bold text-slate-800 mt-1">${mediaScore === null ? '—' : mediaScore} <span class="text-sm font-semibold ${corScore}">${faixaScore}</span></div>
         <span class="text-xs text-slate-600 font-medium">${scores.length} refeição(ões) pontuada(s)${semScore ? ' · ' + semScore + ' sem score' : ''}</span>
       </div>
+      ${window.scoreCardsHtml ? window.scoreCardsHtml() : ''}
     `;
     $('#contador-registros').textContent = `${totalReg} registros exibidos`;
   }
@@ -138,6 +140,7 @@
   };
 
   function renderTableDiario() {
+    if (window.scoreResetCache) window.scoreResetCache();
     const tbody = $('#table-body');
     const filtered = getFilteredRegistros();
     // V39.1: contadores respeitam o período e a busca selecionados.

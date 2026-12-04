@@ -37,7 +37,7 @@ window.CardapioUI = (function () {
   function ctxDoDia(dia, extraSlot) {
     const p = plano(), ativos = dia.refeicoes.map(m => m.slot);
     if (extraSlot && !ativos.includes(extraSlot)) ativos.push(extraSlot);
-    return { objetivo: p.objetivo, alvos: M.alvosDoDia(state.metas || {}, ativos.length ? ativos : ['almoco']) };
+    return { objetivo: p.objetivo, alvos: M.alvosDoDia(state.metas || {}, ativos.length ? ativos : ['almoco']), densProt: M.densMeta(state.metas) };
   }
   function recalcular(m, dia) {
     const r = M.pontuar(m, ctxDoDia(dia));

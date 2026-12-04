@@ -158,6 +158,13 @@
     const kcal = num(metas.calorias) || 2000, prot = num(metas.proteinas) || 160;
     return Object.fromEntries(ativos.map(id => [id, { kcal: Math.round(kcal * SLOT_POR_ID[id].kcal / sk), prot: Math.round(prot * SLOT_POR_ID[id].prot / sp) }]));
   }
+  // V55: encaixe do DIA (total de calorias e proteína) na meta; tolerância pela metade da da refeição
+  function ajusteDia(tot, metas, objetivo) {
+    const mk = num((metas || {}).calorias) || 2000, mp = num((metas || {}).proteinas) || 160, tol = TOL[objetivo] || TOL.manutencao;
+    const rel = (num(tot.kcal) - mk) / mk, desv = rel < 0 ? Math.max(0, -rel - tol.baixo / 2) : Math.max(0, rel - tol.alto / 2), rp = num(tot.prot) / mp;
+    return { fitK: Math.max(0, 1 - desv / 0.4), fitP: rp >= 0.9 ? 1 : Math.max(0, (rp - 0.4) / 0.5), pctK: Math.round(100 * num(tot.kcal) / mk), pctP: Math.round(100 * rp) };
+  }
+  const densMeta = metas => { const k = num((metas || {}).calorias), p = num((metas || {}).proteinas); return k > 0 && p > 0 ? p / k : 0; };
   // m: { slot, alimentos, kcal, prot, carb, gord, origem } ; ctx: { objetivo, alvos: { slotId: {kcal, prot} } }
   function pontuar(m, ctx) {
     const alvo = (ctx.alvos && ctx.alvos[m.slot]) || { kcal: 450, prot: 30 };
@@ -167,27 +174,36 @@
     const desvio = rel < 0 ? Math.max(0, -rel - tol.baixo) : Math.max(0, rel - tol.alto);
     const ptsK = 35 * Math.max(0, 1 - desvio / 0.45);
     const ratio = alvo.prot ? prot / alvo.prot : 1;
-    const ptsP = 30 * (ratio >= 0.9 ? 1 : Math.max(0, (ratio - 0.3) / 0.6));
+    const fitAbs = ratio >= 0.9 ? 1 : Math.max(0, (ratio - 0.3) / 0.6);
+    // V55: densidade de proteína — uma refeição pequena mas rica em proteína (g por kcal na proporção da sua meta) não é punida; precisa ter ao menos metade da proteína esperada
+    let fitDens = 0;
+    if (num(ctx.densProt) > 0 && kcal > 0) { const rd = (prot / kcal) / ctx.densProt; fitDens = (rd >= 0.9 ? 1 : Math.max(0, (rd - 0.3) / 0.6)) * Math.min(1, ratio / 0.5); }
+    const fitP = Math.max(fitAbs, fitDens);
+    let ptsP = 30 * fitP, ptsKf = ptsK;
+    // V55: contexto do dia (só em dia fechado): 60% da nota da refeição + 40% de como o DIA ficou em calorias e proteína
+    const dia = ctx.dia && ctx.dia.fechado ? ajusteDia(ctx.dia, ctx.metas, ctx.objetivo) : null;
+    if (dia) { ptsKf = 0.6 * ptsK + 0.4 * 35 * dia.fitK; ptsP = 0.6 * ptsP + 0.4 * 30 * dia.fitP; }
     let q = 12; an.bonus.forEach(b => { q += b.pts; }); an.flags.forEach(f => { q += f.pts; });
     if (kcal > 0 && num(m.gord) * 9 / kcal > 0.45) q -= 4;
     q = Math.max(0, Math.min(20, q));
     const ptsA = m.origem === 'plano' ? 15 : Math.min(15, an.grupos * 3);
-    const score = Math.round(ptsK + ptsP + q + ptsA);
+    const score = Math.round(ptsKf + ptsP + q + ptsA);
     const motivos = [];
     motivos.push(desvio === 0 ? `Calorias adequadas para ${(SLOT_POR_ID[m.slot] || {}).nome || 'a refeição'}: ${Math.round(kcal)} (alvo ≈ ${alvo.kcal}).` : `Calorias ${rel > 0 ? 'acima' : 'abaixo'} do esperado: ${Math.round(kcal)} (alvo ≈ ${alvo.kcal}).`);
-    motivos.push(ratio >= 0.9 ? `Proteína boa: ${Math.round(prot)} g (alvo ≈ ${alvo.prot} g).` : `Proteína baixa: ${Math.round(prot)} g (alvo ≈ ${alvo.prot} g).`);
+    motivos.push(fitAbs >= 1 ? `Proteína boa: ${Math.round(prot)} g (alvo ≈ ${alvo.prot} g).` : fitDens >= 1 ? `Proteína boa para o tamanho da refeição: ${Math.round(prot)} g em ${Math.round(kcal)} kcal (rica em proteína, mesmo abaixo do alvo de ${alvo.prot} g).` : `Proteína baixa: ${Math.round(prot)} g (alvo ≈ ${alvo.prot} g).`);
+    if (dia) motivos.push(`Contexto do dia (fechado): ${Math.round(ctx.dia.kcal)} kcal (${dia.pctK}% da meta) e ${Math.round(ctx.dia.prot)} g de proteína (${dia.pctP}% da meta) — pesa 40% em calorias e proteína desta refeição.`);
     an.flags.forEach(f => motivos.push(f.txt + '.')); an.bonus.forEach(b => motivos.push(b.txt + '.'));
     if (kcal > 0 && num(m.gord) * 9 / kcal > 0.45) motivos.push('Gordura alta (mais de 45% das calorias).');
     motivos.push(m.origem === 'plano' ? 'Segue as opções do plano da nutricionista.' : (an.grupos >= 3 ? 'Parecida com o que o plano orienta.' : 'Pouco parecida com as opções do plano.'));
-    return { score, partes: { calorias: Math.round(ptsK), proteina: Math.round(ptsP), qualidade: Math.round(q), plano: Math.round(ptsA) }, motivos, vermelha: an.vermelha };
+    return { score, partes: { calorias: Math.round(ptsKf), proteina: Math.round(ptsP), qualidade: Math.round(q), plano: Math.round(ptsA) }, motivos, vermelha: an.vermelha };
   }
   // V53: score de uma refeição já lançada no Diário (mesma conta do cardápio). Retorna null sem estimativa de calorias ou para "Ceia".
-  function pontuarRegistro(r, metas, objetivo, slotsBase) {
+  function pontuarRegistro(r, metas, objetivo, slotsBase, dia) {
     const slot = SLOT_POR_REFEICAO[r && r.refeicao]; if (!slot) return null;
     const kcal = num(r.calorias); if (!(kcal > 0)) return null;
     const ativos = Array.from(new Set([...(slotsBase && slotsBase.length ? slotsBase : ['cafe', 'almoco', 'lancheT', 'jantar']), slot]));
     const alvos = alvosDoDia(metas || {}, ativos);
-    return pontuar({ slot, alimentos: r.alimentos, kcal, prot: r.proteinas, carb: r.carboidratos, gord: r.gorduras, origem: 'diario' }, { objetivo: objetivo || 'manutencao', alvos });
+    return pontuar({ slot, alimentos: r.alimentos, kcal, prot: r.proteinas, carb: r.carboidratos, gord: r.gorduras, origem: 'diario' }, { objetivo: objetivo || 'manutencao', alvos, densProt: densMeta(metas), metas, dia: dia || null });
   }
 
   // ---------- V54: sugestões simples para elevar o score de uma refeição lançada ----------
@@ -204,11 +220,20 @@
   // ids de alimentos que aparecem nas opções do plano da nutricionista
   let _idsPlano = null;
   const IDS_PLANO = () => { if (_idsPlano) return _idsPlano; const s = new Set(); Object.values(ING).forEach(i => (i[1] || []).forEach(it => s.add(it.id))); return (_idsPlano = s); };
+  // V56: alimentos que o plano da nutricionista usa em cada refeição (lanche da tarde também usa as opções do café; jantar, as do almoço)
+  let _planoSlot = null;
+  const IDS_PLANO_SLOT = slot => {
+    if (!_planoSlot) { _planoSlot = {}; const P = PLANO(); Object.keys(P).forEach(sl => { const st = new Set(); P[sl].forEach(o => (o.itens || []).forEach(it => st.add(it.id))); _planoSlot[sl] = st; }); }
+    const extra = { lancheT: ['cafe'], jantar: ['almoco'] }[slot] || [], out = new Set(_planoSlot[slot] || []);
+    extra.forEach(e => (_planoSlot[e] || new Set()).forEach(id => out.add(id)));
+    return out;
+  };
   // quantas vezes cada alimento do catálogo aparece nos registros dos últimos `dias` dias
-  function habitosCat(registros, hoje, dias) {
-    const ini = somaDias(hoje, -(dias || 60)), cont = {};
+  function habitosCat(registros, hoje, dias, refeicao) {
+    const ini = somaDias(hoje, -(dias || 60)), cont = {}, slotAlvo = refeicao ? SLOT_POR_REFEICAO[refeicao] : null;
     (registros || []).forEach(r => {
       if (!r || !r.alimentos || String(r.data) < ini || String(r.data) > hoje) return;
+      if (slotAlvo && SLOT_POR_REFEICAO[r.refeicao] !== slotAlvo) return; // V56: só o que você come NESTA refeição
       const t = norm(r.alimentos);
       Object.keys(CAT_KW).forEach(id => { if (CAT_KW[id].test(t)) cont[id] = (cont[id] || 0) + 1; });
     });
@@ -225,10 +250,12 @@
   function aplicarItem(r, s) {
     return Object.assign({}, r, { alimentos: juntar(r.alimentos, s.texto), calorias: num(r.calorias) + s.dKcal, proteinas: num(r.proteinas) + s.dProt, carboidratos: num(r.carboidratos) + s.dCarb, gorduras: num(r.gorduras) + s.dGord });
   }
-  function sugerirMelhorias(r, metas, objetivo, slotsBase, habitos) {
-    const base = pontuarRegistro(r, metas, objetivo, slotsBase); if (!base) return null;
-    const hab = habitos || {}, planoIds = IDS_PLANO(), t = norm(r.alimentos);
-    const sc = x => { const p = pontuarRegistro(x, metas, objetivo, slotsBase); return p ? p.score : 0; };
+  function sugerirMelhorias(r, metas, objetivo, slotsBase, habitos, dia) {
+    // V55: com o dia fechado, cada acréscimo também altera os totais do dia
+    const base = pontuarRegistro(r, metas, objetivo, slotsBase, dia); if (!base) return null;
+    const hab = habitos || {}, slotR = SLOT_POR_REFEICAO[r.refeicao], planoIds = IDS_PLANO_SLOT(slotR), t = norm(r.alimentos);
+    const diaCom = x => dia ? Object.assign({}, dia, { kcal: dia.kcal + (num(x.calorias) - num(r.calorias)), prot: dia.prot + (num(x.proteinas) - num(r.proteinas)) }) : null;
+    const sc = x => { const p = pontuarRegistro(x, metas, objetivo, slotsBase, diaCom(x)); return p ? p.score : 0; };
     const sugestoes = []; let atual = r;
     // 1) trocar fritura por preparo cozido/assado
     const novoTxt = trocarFritura(r.alimentos);
@@ -241,18 +268,23 @@
     const cands = [];
     Object.keys(CAT).forEach(id => {
       const c = catInfo(id), cat = CATEGORIA[c.grupo]; if (!cat || jaTem(id) || c.vermelha) return;
+      // V56: salada, legumes e leguminosas só em almoço/jantar; só um tipo de pão por refeição
+      if ((c.grupo === 'leg' || id === 'salada' || id === 'legumes') && slotR !== 'almoco' && slotR !== 'jantar') return;
+      if (['paoFrances', 'paoForma', 'paoInt', 'tapiocaGoma', 'peta', 'rap10'].includes(id) && /\b(pao|tapioca|peta|rap)\b/.test(t)) return;
       if (['frangoDesf', 'carneDesf', 'espetinho', 'almondega', 'requeijao', 'reqZero', 'coalho', 'panqueca'].includes(id)) return;
       const m = macrosItens([{ id, q: c.padrao }]); if (m.kcal <= 0) return;
       const s = { tipo: 'adicionar', id, q: c.padrao, un: c.un, nome: c.nome, categoria: cat, texto: `${c.nome} (${fmtQ(c.padrao)} ${c.un})`, dKcal: Math.round(m.kcal), dProt: Math.round(m.prot * 10) / 10, dCarb: Math.round(m.carb * 10) / 10, dGord: Math.round(m.gord * 10) / 10 };
       const n = sc(aplicarItem(r, s)), ganho = n - base.score; if (ganho < 3) return;
-      const freq = hab[id] || 0;
-      cands.push(Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (planoIds.has(id) ? 'plano' : 'geral') }));
+      // V56: só sugere o que faz sentido NESTA refeição: já comeu nela (hábito) ou o plano usa nela. Ex.: feijão não entra no café.
+      const freq = hab[id] || 0, noPlano = planoIds.has(id);
+      if (!freq && !noPlano) return;
+      cands.push(Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (noPlano ? 'plano' : 'ja') }));
     });
     const porCat = {};
     cands.forEach(c => { (porCat[c.categoria] = porCat[c.categoria] || []).push(c); });
     const escolhidos = Object.keys(porCat).map(cat => {
       const l = porCat[cat], melhor = Math.max(...l.map(c => c.ganho)), ok = l.filter(c => c.ganho >= Math.max(3, melhor * 0.6));
-      ok.sort((a, b) => (b.origem === 'habito') - (a.origem === 'habito') || (b.origem !== 'geral') - (a.origem !== 'geral') || b.freq - a.freq || b.ganho - a.ganho);
+      ok.sort((a, b) => (b.origem === 'habito') - (a.origem === 'habito') || (b.origem === 'plano') - (a.origem === 'plano') || b.freq - a.freq || b.ganho - a.ganho);
       return ok[0];
     }).sort((a, b) => b.ganho - a.ganho);
     escolhidos.forEach(c => { if (sugestoes.length < 3) sugestoes.push(c); });
@@ -266,6 +298,31 @@
     // projeção com todas as sugestões aplicadas juntas
     let proj = atual; sugestoes.filter(s => s.tipo === 'adicionar').forEach(s => { proj = aplicarItem(proj, s); });
     return { base: base.score, sugestoes, dicas, projecao: sc(proj) };
+  }
+
+  // ---------- V55: Score do dia e Score da semana (dos lançamentos do Diário) ----------
+  const PRINCIPAIS = ['Café da Manhã', 'Almoço', 'Jantar'];
+  // regs: registros da data. Dia "fechado" = data passada + café, almoço e jantar lançados. Hoje = "andamento"; passado incompleto = "incompleto".
+  function infoDia(regs, data, hoje, metas, objetivo, slotsBase) {
+    const com = (regs || []).filter(r => num(r.calorias) > 0);
+    if (!com.length) return { data, estado: 'vazio', score: null, nRefeicoes: 0, principais: 0, kcal: 0, prot: 0, pctK: 0, pctP: 0 };
+    const kcal = com.reduce((a, r) => a + num(r.calorias), 0), prot = com.reduce((a, r) => a + num(r.proteinas), 0);
+    const principais = new Set(com.map(r => r.refeicao).filter(n => PRINCIPAIS.includes(n))).size;
+    const passado = String(data) < String(hoje), fechado = passado && principais >= 3;
+    const estado = fechado ? 'fechado' : (String(data) === String(hoje) ? 'andamento' : 'incompleto');
+    const aj = ajusteDia({ kcal, prot }, metas, objetivo), dia = { kcal, prot, fechado };
+    const ps = com.map(r => pontuarRegistro(r, metas, objetivo, slotsBase, dia)).filter(Boolean);
+    const media = ps.length ? ps.reduce((a, x) => a + x.score, 0) / ps.length : 0;
+    const score = fechado ? Math.round(0.5 * media + 25 * aj.fitK + 25 * aj.fitP) : null;
+    return { data, estado, score, mediaRefeicoes: Math.round(media), nRefeicoes: com.length, principais, kcal: Math.round(kcal), prot: Math.round(prot), pctK: aj.pctK, pctP: aj.pctP };
+  }
+  // Nota própria da semana: média dos dias FECHADOS dos 7 dias que terminam ontem (hoje não entra). Mostra também a variação contra os 7 dias anteriores.
+  function scoreSemana(registros, hoje, metas, objetivo, slotsBase) {
+    const porData = {}; (registros || []).forEach(r => { if (r && r.data) (porData[r.data] = porData[r.data] || []).push(r); });
+    const janela = fim => { const dias = []; for (let i = 0; i < 7; i++) { const d = somaDias(fim, -i); dias.push(infoDia(porData[d] || [], d, hoje, metas, objetivo, slotsBase)); } return dias.reverse(); };
+    const med = dias => { const f = dias.filter(d => d.estado === 'fechado'); return { n: f.length, score: f.length ? Math.round(f.reduce((a, d) => a + d.score, 0) / f.length) : null }; };
+    const dias = janela(somaDias(hoje, -1)), atual = med(dias), ant = med(janela(somaDias(hoje, -8)));
+    return { score: atual.score, n: atual.n, parcial: atual.n < 4, dias, anterior: ant.score, nAnterior: ant.n, delta: atual.score !== null && ant.score !== null && ant.n >= 3 && atual.n >= 3 ? atual.score - ant.score : null };
   }
   const faixa = s => s >= 80 ? 'Ótima' : s >= 60 ? 'Boa' : s >= 40 ? 'Regular' : 'Fraca';
 
@@ -315,7 +372,7 @@
     const out = { inicio: e.inicio, geradoEm: e.agora || new Date().toISOString(), objetivo, dias: [], removidas: [...removidas] };
     for (let i = 0; i < dias; i++) {
       const data = somaDias(e.inicio, i), ativos = SLOTS.filter(s => (mantidas.has(data + '|' + s.id)) || (!removidas.has(data + '|' + s.id) && (s.id === 'pre' ? (slotsOn.pre !== false && treino.has(dow(data))) : !!slotsOn[s.id]))).map(s => s.id);
-      const alvos = alvosDoDia(metas, ativos), ctx = { objetivo, alvos }, dia = { data, refeicoes: [] }, usadosNoDia = new Set();
+      const alvos = alvosDoDia(metas, ativos), ctx = { objetivo, alvos, densProt: densMeta(metas) }, dia = { data, refeicoes: [] }, usadosNoDia = new Set();
       escolhidas = {};
       const pontuarC = (c, slot) => pontuar({ slot, alimentos: c.alimentos, kcal: c.kcal, prot: c.prot, carb: c.carb, gord: c.gord, origem: c.origem, _an: c._an }, ctx);
       ativos.forEach(slot => {
@@ -381,5 +438,5 @@
   const montarPoolsCache = { pools: null };
   function prepararPools(registros, hoje) { montarPoolsCache.pools = montarPools(registros, hoje); return montarPoolsCache.pools; }
 
-  root.CardapioMotor = { pontuarRegistro, sugerirMelhorias, habitosCat, trocarFritura, aplicarItem, CAT, GRUPOS, catInfo, macrosItens, textoItens, SLOTS, SLOT_POR_ID, SLOT_POR_REFEICAO, TOL, norm, dataStr, parseData, somaDias, dow, mulberry32, analisarTexto, alvosDoDia, pontuar, faixa, candidatosHistorico, montarPools, prepararPools, gerarSemana, resumoDia, resumoSemana, alternativas, plano: PLANO };
+  root.CardapioMotor = { pontuarRegistro, infoDia, scoreSemana, ajusteDia, densMeta, sugerirMelhorias, habitosCat, trocarFritura, aplicarItem, CAT, GRUPOS, catInfo, macrosItens, textoItens, SLOTS, SLOT_POR_ID, SLOT_POR_REFEICAO, TOL, norm, dataStr, parseData, somaDias, dow, mulberry32, analisarTexto, alvosDoDia, pontuar, faixa, candidatosHistorico, montarPools, prepararPools, gerarSemana, resumoDia, resumoSemana, alternativas, plano: PLANO };
 })(typeof window !== 'undefined' ? window : globalThis);
