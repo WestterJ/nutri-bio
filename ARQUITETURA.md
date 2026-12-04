@@ -118,3 +118,10 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 - `19c-score-diario.js`: seção "O que melhorar" em `#reg-score` (score previsto por item, botões Adicionar/Trocar que preenchem alimentos e macros do formulário e recalculam).
 - Nomes do catálogo ajustados (ex.: "Peito de frango grelhado", "Whey isolado" + unidade "scoop de 30 g").
 - CSS: tabela do Diário no desktop mais compacta (min 1080 px) com coluna Ações fixa à direita.
+
+## V55 — contexto do dia, Score do dia e Score da semana
+- `19a` `pontuar`: proteína = melhor entre o encaixe no alvo da refeição e a **densidade** (g de proteína por kcal vs. a proporção da meta; exige ≥ 50% da proteína esperada). `ctx.dia` (`{kcal, prot, fechado}`) só age em **dia fechado**: calorias e proteína da refeição = 60% da nota da refeição + 40% do encaixe do dia (`ajusteDia`, tolerância pela metade). `pontuarRegistro(..., dia)`; o Cardápio usa só a densidade (`ctx.densProt`).
+- `infoDia(regs, data, hoje, metas, objetivo, slotsBase)`: dia **fechado** = data passada + café, almoço e jantar lançados; hoje = `andamento` (mostra % de kcal e proteína, sem nota); passado sem as 3 principais = `incompleto`. Nota do dia = 0,5 × média das refeições + 25 × encaixe kcal + 25 × encaixe proteína.
+- `scoreSemana(registros, hoje, ...)`: média das notas dos dias fechados dos 7 dias até ontem (parcial se < 4 dias), com variação contra os 7 dias anteriores. Não altera notas de refeição/dia.
+- `19c`: cache por data (`scoreResetCache`, zerado em `renderKPIs`/`renderTableDiario`), `scoreCardsHtml()` (cartões Score do Dia e Score da Semana em `#kpi-cards`, independentes do filtro), formulário usa o contexto do dia (outros lançamentos da mesma data).
+- Calibração com 45 dias do histórico real (185 refeições, metas 2000 kcal/160 g): refeições Fracas 26 → 8, média 55 → 59.
