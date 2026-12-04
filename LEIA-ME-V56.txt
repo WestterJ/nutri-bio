@@ -1,0 +1,6 @@
+V56
+- "O que melhorar" agora vem recolhido (como o "Por quê?"), com resumo: "3 sugestões · até ~87".
+- Sugestões respeitam a refeição: só itens que você já come naquela refeição (histórico de 90 dias) ou que o plano da nutricionista usa nela.
+  Feijão, salada e legumes só aparecem em almoço/jantar; não sugere um segundo pão/tapioca.
+- Tabela do Diário: em telas largas cabe sem rolagem horizontal e a Observação quebra linha.
+IMPORTANTE: publique TODOS os arquivos do zip (V55 e V56 juntos). Se o cabeçalho mostrar uma versão antiga, houve upload parcial.

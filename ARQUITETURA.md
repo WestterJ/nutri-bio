@@ -125,3 +125,8 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 - `scoreSemana(registros, hoje, ...)`: média das notas dos dias fechados dos 7 dias até ontem (parcial se < 4 dias), com variação contra os 7 dias anteriores. Não altera notas de refeição/dia.
 - `19c`: cache por data (`scoreResetCache`, zerado em `renderKPIs`/`renderTableDiario`), `scoreCardsHtml()` (cartões Score do Dia e Score da Semana em `#kpi-cards`, independentes do filtro), formulário usa o contexto do dia (outros lançamentos da mesma data).
 - Calibração com 45 dias do histórico real (185 refeições, metas 2000 kcal/160 g): refeições Fracas 26 → 8, média 55 → 59.
+
+## V56
+- Sugestões por refeição: `habitosCat(registros, hoje, dias, refeicao)` conta só lançamentos da mesma refeição; `IDS_PLANO_SLOT(slot)` (lanche da tarde inclui as opções do café; jantar, as do almoço). Só é sugerido o que você já come nessa refeição (≥3 = "habito", 1–2 = "ja") ou o plano usa nela. Salada, legumes e leguminosas só em almoço/jantar; não sugere outro pão se já há pão/tapioca/peta/rap.
+- `19c`: "O que melhorar" e "Por quê?" são `<details>` recolhidos por padrão (estado lembrado enquanto o modal está aberto).
+- CSS: ≥1280 px a tabela do Diário não força largura mínima (sem rolagem; Ações no fluxo normal); abaixo disso, Ações fixa à direita.

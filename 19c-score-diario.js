@@ -71,21 +71,24 @@
     if (!res) { box.innerHTML = `<span class="text-xs text-slate-500">${r.refeicao === 'Ceia' ? 'O score não se aplica à Ceia.' : 'O score aparece quando houver calorias estimadas (digite ou use Texto IA / Foto IA).'}</span>`; return; }
     const p = res.partes;
     const M = window.CardapioMotor; let sug = null;
-    try { sug = res.score < 90 ? M.sugerirMelhorias(r, state.metas || {}, objetivoAtual(), slotsBase(), M.habitosCat(state.registros, hojeLocal(), 60), dia) : null; } catch (e) { console.warn('Sugestões não calculadas:', e); }
+    try { sug = res.score < 90 ? M.sugerirMelhorias(r, state.metas || {}, objetivoAtual(), slotsBase(), M.habitosCat(state.registros.filter(x => x.id !== idEd), hojeLocal(), 90, r.refeicao), dia) : null; } catch (e) { console.warn('Sugestões não calculadas:', e); }
     sugAtuais = sug ? sug.sugestoes : [];
-    const ROT = { habito: 'você come com frequência', plano: 'do plano', geral: 'sugestão geral' };
+    const ROT = { habito: 'você come com frequência nesta refeição', plano: 'do plano para esta refeição', ja: 'você já comeu nesta refeição' };
     const linhas = sugAtuais.map((s, i) => s.tipo === 'trocar'
       ? `<div class="flex items-center gap-2 py-1"><div class="flex-1 min-w-0"><div class="font-semibold text-slate-800">${esc(s.nome)}</div><div class="text-[11px] text-slate-500 break-words">${esc(s.texto)}</div></div><span class="text-[11px] font-bold text-emerald-700 whitespace-nowrap">${res.score} → ~${s.novoScore}</span><button type="button" data-sug="${i}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Trocar</button></div>`
       : `<div class="flex items-center gap-2 py-1"><div class="flex-1 min-w-0"><div class="font-semibold text-slate-800">${esc(s.texto)}</div><div class="text-[11px] text-slate-500">+${s.dKcal} kcal · +${Math.round(s.dProt)} g prot · <span class="${s.origem === 'habito' ? 'text-emerald-700 font-semibold' : ''}">${ROT[s.origem]}</span></div></div><span class="text-[11px] font-bold text-emerald-700 whitespace-nowrap">${res.score} → ~${s.novoScore}</span><button type="button" data-sug="${i}" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Adicionar</button></div>`).join('');
     const nAdd = sugAtuais.filter(s => s.tipo === 'adicionar').length;
     const dicas = sug && sug.dicas.length ? `<div class="mt-1 space-y-0.5">${sug.dicas.map(d => `<div class="text-[11px] text-slate-600">💡 ${esc(d)}</div>`).join('')}</div>` : '';
-    const secSug = (linhas || dicas) ? `<div class="mt-2 border-t border-slate-200 pt-2"><b class="text-xs text-slate-800">O que melhorar</b><span class="text-[11px] text-slate-500"> — cada previsão considera só aquele item${nAdd > 1 ? `; todos juntos: ~${sug.projecao}` : ''}</span><div class="text-xs divide-y divide-slate-100">${linhas}</div>${dicas}</div>` : '';
+    const resumoSug = `${sugAtuais.length} sugest${sugAtuais.length === 1 ? 'ão' : 'ões'}${nAdd > 0 ? ` · até ~${sug.projecao}` : ''}`;
+    const secSug = (linhas || dicas) ? `<details id="reg-sug" class="text-xs text-slate-600 mt-2 border-t border-slate-200 pt-2"${abertos.sug ? ' open' : ''}><summary class="cursor-pointer font-semibold">O que melhorar <span class="font-normal text-slate-500">(${resumoSug})</span></summary><div class="text-[11px] text-slate-500 mt-1">Cada previsão considera só aquele item${nAdd > 1 ? `; todos juntos: ~${sug.projecao}` : ''}.</div><div class="text-xs divide-y divide-slate-100">${linhas}</div>${dicas}</details>` : '';
     box.innerHTML = `<div class="flex flex-wrap items-center gap-2"><b class="text-sm text-slate-800">Score da refeição</b>${window.scoreBadge(res)}<span class="text-[11px] text-slate-500">Calorias ${p.calorias}/35 · Proteína ${p.proteina}/30 · Qualidade ${p.qualidade}/20 · Plano ${p.plano}/15</span></div>
-      <details class="text-xs text-slate-600 mt-1"><summary class="cursor-pointer font-semibold">Por quê?</summary><div class="mt-1 space-y-0.5">${res.motivos.map(x => `<div>• ${esc(x)}</div>`).join('')}</div></details>${secSug}`;
+      <details id="reg-pq" class="text-xs text-slate-600 mt-1"${abertos.pq ? ' open' : ''}><summary class="cursor-pointer font-semibold">Por quê?</summary><div class="mt-1 space-y-0.5">${res.motivos.map(x => `<div>• ${esc(x)}</div>`).join('')}</div></details>${secSug}`;
   };
   let sugAtuais = [];
+  const abertos = { sug: false, pq: false };
   // V54: botões "Adicionar" / "Trocar" das sugestões (delegação no bloco do score)
   const boxSug = document.getElementById('reg-score');
+  if (boxSug) boxSug.addEventListener('toggle', ev => { if (ev.target.id === 'reg-sug') abertos.sug = ev.target.open; if (ev.target.id === 'reg-pq') abertos.pq = ev.target.open; }, true);
   if (boxSug) boxSug.addEventListener('click', ev => {
     const b = ev.target.closest('button[data-sug]'); if (!b) return;
     const s = sugAtuais[Number(b.dataset.sug)]; if (!s) return;
@@ -107,5 +110,5 @@
     e.addEventListener('input', window.atualizarScoreRegistro); e.addEventListener('change', window.atualizarScoreRegistro);
   });
   const dlg = document.getElementById('modal-registro');
-  if (dlg) new MutationObserver(() => { if (dlg.open) window.atualizarScoreRegistro(); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+  if (dlg) new MutationObserver(() => { if (dlg.open) { abertos.sug = false; abertos.pq = false; window.atualizarScoreRegistro(); } }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
 })();

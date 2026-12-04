@@ -220,11 +220,20 @@
   // ids de alimentos que aparecem nas opções do plano da nutricionista
   let _idsPlano = null;
   const IDS_PLANO = () => { if (_idsPlano) return _idsPlano; const s = new Set(); Object.values(ING).forEach(i => (i[1] || []).forEach(it => s.add(it.id))); return (_idsPlano = s); };
+  // V56: alimentos que o plano da nutricionista usa em cada refeição (lanche da tarde também usa as opções do café; jantar, as do almoço)
+  let _planoSlot = null;
+  const IDS_PLANO_SLOT = slot => {
+    if (!_planoSlot) { _planoSlot = {}; const P = PLANO(); Object.keys(P).forEach(sl => { const st = new Set(); P[sl].forEach(o => (o.itens || []).forEach(it => st.add(it.id))); _planoSlot[sl] = st; }); }
+    const extra = { lancheT: ['cafe'], jantar: ['almoco'] }[slot] || [], out = new Set(_planoSlot[slot] || []);
+    extra.forEach(e => (_planoSlot[e] || new Set()).forEach(id => out.add(id)));
+    return out;
+  };
   // quantas vezes cada alimento do catálogo aparece nos registros dos últimos `dias` dias
-  function habitosCat(registros, hoje, dias) {
-    const ini = somaDias(hoje, -(dias || 60)), cont = {};
+  function habitosCat(registros, hoje, dias, refeicao) {
+    const ini = somaDias(hoje, -(dias || 60)), cont = {}, slotAlvo = refeicao ? SLOT_POR_REFEICAO[refeicao] : null;
     (registros || []).forEach(r => {
       if (!r || !r.alimentos || String(r.data) < ini || String(r.data) > hoje) return;
+      if (slotAlvo && SLOT_POR_REFEICAO[r.refeicao] !== slotAlvo) return; // V56: só o que você come NESTA refeição
       const t = norm(r.alimentos);
       Object.keys(CAT_KW).forEach(id => { if (CAT_KW[id].test(t)) cont[id] = (cont[id] || 0) + 1; });
     });
@@ -244,7 +253,7 @@
   function sugerirMelhorias(r, metas, objetivo, slotsBase, habitos, dia) {
     // V55: com o dia fechado, cada acréscimo também altera os totais do dia
     const base = pontuarRegistro(r, metas, objetivo, slotsBase, dia); if (!base) return null;
-    const hab = habitos || {}, planoIds = IDS_PLANO(), t = norm(r.alimentos);
+    const hab = habitos || {}, slotR = SLOT_POR_REFEICAO[r.refeicao], planoIds = IDS_PLANO_SLOT(slotR), t = norm(r.alimentos);
     const diaCom = x => dia ? Object.assign({}, dia, { kcal: dia.kcal + (num(x.calorias) - num(r.calorias)), prot: dia.prot + (num(x.proteinas) - num(r.proteinas)) }) : null;
     const sc = x => { const p = pontuarRegistro(x, metas, objetivo, slotsBase, diaCom(x)); return p ? p.score : 0; };
     const sugestoes = []; let atual = r;
@@ -259,18 +268,23 @@
     const cands = [];
     Object.keys(CAT).forEach(id => {
       const c = catInfo(id), cat = CATEGORIA[c.grupo]; if (!cat || jaTem(id) || c.vermelha) return;
+      // V56: salada, legumes e leguminosas só em almoço/jantar; só um tipo de pão por refeição
+      if ((c.grupo === 'leg' || id === 'salada' || id === 'legumes') && slotR !== 'almoco' && slotR !== 'jantar') return;
+      if (['paoFrances', 'paoForma', 'paoInt', 'tapiocaGoma', 'peta', 'rap10'].includes(id) && /\b(pao|tapioca|peta|rap)\b/.test(t)) return;
       if (['frangoDesf', 'carneDesf', 'espetinho', 'almondega', 'requeijao', 'reqZero', 'coalho', 'panqueca'].includes(id)) return;
       const m = macrosItens([{ id, q: c.padrao }]); if (m.kcal <= 0) return;
       const s = { tipo: 'adicionar', id, q: c.padrao, un: c.un, nome: c.nome, categoria: cat, texto: `${c.nome} (${fmtQ(c.padrao)} ${c.un})`, dKcal: Math.round(m.kcal), dProt: Math.round(m.prot * 10) / 10, dCarb: Math.round(m.carb * 10) / 10, dGord: Math.round(m.gord * 10) / 10 };
       const n = sc(aplicarItem(r, s)), ganho = n - base.score; if (ganho < 3) return;
-      const freq = hab[id] || 0;
-      cands.push(Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (planoIds.has(id) ? 'plano' : 'geral') }));
+      // V56: só sugere o que faz sentido NESTA refeição: já comeu nela (hábito) ou o plano usa nela. Ex.: feijão não entra no café.
+      const freq = hab[id] || 0, noPlano = planoIds.has(id);
+      if (!freq && !noPlano) return;
+      cands.push(Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (noPlano ? 'plano' : 'ja') }));
     });
     const porCat = {};
     cands.forEach(c => { (porCat[c.categoria] = porCat[c.categoria] || []).push(c); });
     const escolhidos = Object.keys(porCat).map(cat => {
       const l = porCat[cat], melhor = Math.max(...l.map(c => c.ganho)), ok = l.filter(c => c.ganho >= Math.max(3, melhor * 0.6));
-      ok.sort((a, b) => (b.origem === 'habito') - (a.origem === 'habito') || (b.origem !== 'geral') - (a.origem !== 'geral') || b.freq - a.freq || b.ganho - a.ganho);
+      ok.sort((a, b) => (b.origem === 'habito') - (a.origem === 'habito') || (b.origem === 'plano') - (a.origem === 'plano') || b.freq - a.freq || b.ganho - a.ganho);
       return ok[0];
     }).sort((a, b) => b.ganho - a.ganho);
     escolhidos.forEach(c => { if (sugestoes.length < 3) sugestoes.push(c); });
