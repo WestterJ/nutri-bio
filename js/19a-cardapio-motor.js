@@ -2,7 +2,7 @@
 // Monta 7 dias de refeições a partir de (1) as opções do plano da nutricionista (12/12/2025), com macros ESTIMADOS por ingrediente,
 // (2) as refeições que você mais registra no diário e (3) o seu objetivo e as metas. Cada refeição recebe um score de 0 a 100.
 "use strict";
-(self.__mods=self.__mods||{})['19a-cardapio-motor.js']='V57';
+(self.__mods=self.__mods||{})['19a-cardapio-motor.js']='V58';
 (function (root) {
   // ---------- utilidades ----------
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9% ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -266,7 +266,7 @@
     }
     // 2) acrescentar alimentos do catálogo (um por categoria), medindo o ganho sobre o registro original
     const jaTem = id => CAT_KW[id] && CAT_KW[id].test(t);
-    const cands = [];
+    const cands = [], extras = [];
     Object.keys(CAT).forEach(id => {
       const c = catInfo(id), cat = CATEGORIA[c.grupo]; if (!cat || jaTem(id) || c.vermelha) return;
       // V56: salada, legumes e leguminosas só em almoço/jantar; só um tipo de pão por refeição
@@ -278,8 +278,9 @@
       const n = sc(aplicarItem(r, s)), ganho = n - base.score; if (ganho < 3) return;
       // V56: só sugere o que faz sentido NESTA refeição: já comeu nela (hábito) ou o plano usa nela. Ex.: feijão não entra no café.
       const freq = hab[id] || 0, noPlano = planoIds.has(id);
-      if (!freq && !noPlano) return;
-      cands.push(Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (noPlano ? 'plano' : 'ja') }));
+      const item = Object.assign(s, { novoScore: n, ganho, freq, origem: freq >= 3 ? 'habito' : (noPlano ? 'plano' : (freq ? 'ja' : 'geral')) });
+      if (!freq && !noPlano) { extras.push(item); return; } // só aparece em "Outros"
+      cands.push(item);
     });
     const porCat = {};
     cands.forEach(c => { (porCat[c.categoria] = porCat[c.categoria] || []).push(c); });
@@ -289,6 +290,9 @@
       return ok[0];
     }).sort((a, b) => b.ganho - a.ganho);
     escolhidos.forEach(c => { if (sugestoes.length < 3) sugestoes.push(c); });
+    // V58: "Outros" = demais candidatos (hábito, plano, já comeu e, por último, sugestões gerais para a refeição), até 8, sem repetir
+    const ORD = { habito: 0, plano: 1, ja: 2, geral: 3 };
+    const outras = cands.concat(extras).filter(c => !sugestoes.includes(c)).sort((a, b) => ORD[a.origem] - ORD[b.origem] || b.ganho - a.ganho).slice(0, 8);
     // 3) dicas sem botão
     const an = analisarTexto(r.alimentos), alvos = alvosDoDia(metas || {}, Array.from(new Set([...(slotsBase && slotsBase.length ? slotsBase : ['cafe', 'almoco', 'lancheT', 'jantar']), SLOT_POR_REFEICAO[r.refeicao]]))), alvo = alvos[SLOT_POR_REFEICAO[r.refeicao]], tol = TOL[objetivo] || TOL.manutencao;
     const dicas = [];
@@ -298,7 +302,7 @@
     if (an.flags.some(f => f.cod === 'frito') && novoTxt === r.alimentos) dicas.push('Prefira assado, cozido ou grelhado no lugar do frito.');
     // projeção com todas as sugestões aplicadas juntas
     let proj = atual; sugestoes.filter(s => s.tipo === 'adicionar').forEach(s => { proj = aplicarItem(proj, s); });
-    return { base: base.score, sugestoes, dicas, projecao: sc(proj) };
+    return { base: base.score, sugestoes, outras, dicas, projecao: sc(proj) };
   }
 
   // ---------- V55: Score do dia e Score da semana (dos lançamentos do Diário) ----------

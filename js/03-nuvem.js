@@ -1,6 +1,6 @@
 // 03-nuvem.js — Indicador de nuvem, saveCloud, provedores legados (Apps Script, Google Drive, OneDrive), conflito e loadData
 "use strict";
-(self.__mods=self.__mods||{})['03-nuvem.js']='V57';
+(self.__mods=self.__mods||{})['03-nuvem.js']='V58';
 
   function updateCloudStatusPill() {
     const pill = $('#btn-cloud-status');

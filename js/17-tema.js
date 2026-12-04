@@ -1,6 +1,6 @@
 // 17-tema.js — Tema claro, escuro ou automático (segue o aparelho)
 "use strict";
-(self.__mods=self.__mods||{})['17-tema.js']='V57';
+(self.__mods=self.__mods||{})['17-tema.js']='V58';
 
   const TEMA_KEY = 'nutri_tema';
   const TEMAS = ['auto', 'claro', 'escuro'];

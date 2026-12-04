@@ -1,6 +1,6 @@
 // 01-utils.js — Utilitários (datas, números, escape), aviso (toast), impressão de gráficos e modal de confirmação
 "use strict";
-(self.__mods=self.__mods||{})['01-utils.js']='V57';
+(self.__mods=self.__mods||{})['01-utils.js']='V58';
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c] || c));

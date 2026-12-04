@@ -1,6 +1,6 @@
 // 08-graficos.js — Aba Gráficos (Chart.js)
 "use strict";
-(self.__mods=self.__mods||{})['08-graficos.js']='V57';
+(self.__mods=self.__mods||{})['08-graficos.js']='V58';
 
   let pesoChart = null, musculoChart = null, calChart = null, tmbChart = null;
   function renderGraficos() {

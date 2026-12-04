@@ -134,3 +134,6 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 ## V57
 - Anti-versão-mista: `index.html` carrega `js/*.js?v=V57` e `css/app.css?v=V57` (ao trocar de versão, atualizar também os `?v=`), o service worker pré-carrega com `?v=APP_VERSION`; cada js carimba `self.__mods[arquivo] = 'V57'` e `99-main.js` recarrega 1x (limpando cache) se algum arquivo for de outra versão, avisando quais se persistir.
 - CSS: `#kpi-cards` em grade de 12 colunas (4 cartões + 3 de score ocupando a largura); tabela do Diário compacta (fonte menor, Refeição e Observação quebram linha, Ações empilhadas), sem rolagem a partir de ~1280 px; Ações fixa à direita quando ainda houver rolagem.
+
+## V58
+- `sugerirMelhorias` devolve também `outras` (até 8): demais candidatos ordenados hábito → plano → já comeu → opção geral (itens que servem à refeição mas que você nunca registrou nela). `19c`: bloco recolhido "Outros (n opções)" dentro de "O que melhorar", com os mesmos botões Adicionar.

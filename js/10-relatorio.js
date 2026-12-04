@@ -1,6 +1,6 @@
 // 10-relatorio.js — Aba Relatório: atividade física, KPIs, tabelas e gráficos do relatório
 "use strict";
-(self.__mods=self.__mods||{})['10-relatorio.js']='V57';
+(self.__mods=self.__mods||{})['10-relatorio.js']='V58';
 
   // --- V35: relatório de atividade física ---
   function renderRelAtividade() {
