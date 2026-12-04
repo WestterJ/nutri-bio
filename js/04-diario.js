@@ -1,6 +1,6 @@
 // 04-diario.js — Aba Diário: filtros, KPIs, tabela editável, modal de registro e salvamento
 "use strict";
-(self.__mods=self.__mods||{})['04-diario.js']='V58';
+(self.__mods=self.__mods||{})['04-diario.js']='V59';
 
   // Refeição sem estimativa: tem alimentos descritos, mas sem calorias estimadas (mesmo critério da análise de IA).
   function semEstimativa(r) { return !(+r.calorias > 0) && String(r.alimentos || '').trim() !== ''; }
@@ -95,30 +95,30 @@
     const corScore = { 'Ótima': 'text-emerald-700', 'Boa': 'text-sky-700', 'Regular': 'text-amber-700', 'Fraca': 'text-red-700' }[faixaScore] || 'text-slate-500';
 
     $('#kpi-cards').innerHTML = `
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#003a70]">
-        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Lançamentos no Período</span>
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#003a70]" title="Refeições registradas no período filtrado">
+        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Lançamentos</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${totalReg}</div>
-        <span class="text-xs text-emerald-600 font-medium">Refeições registradas</span>
+        <span class="text-xs text-emerald-600 font-medium">no período</span>
       </div>
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#ffc20e]">
-        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Média Calorias / Dia</span>
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#ffc20e]" title="Média de calorias por dia no período. Meta: ${state.metas.calorias} kcal/dia">
+        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Calorias / Dia</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${mediaCal} <span class="text-sm font-normal text-slate-500">kcal</span></div>
-        <span class="text-xs text-amber-600 font-medium">Meta: ${state.metas.calorias} kcal/dia</span>
+        <span class="text-xs text-amber-600 font-medium">meta ${state.metas.calorias}</span>
       </div>
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#0a5cad]">
-        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Média Proteínas / Dia</span>
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#0a5cad]" title="Média de proteínas por dia no período. Meta: ${state.metas.proteinas} g/dia">
+        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Proteínas / Dia</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${mediaPro} <span class="text-sm font-normal text-slate-500">g</span></div>
-        <span class="text-xs text-sky-700 font-medium">Meta: ${state.metas.proteinas} g/dia</span>
+        <span class="text-xs text-sky-700 font-medium">meta ${state.metas.proteinas} g</span>
       </div>
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-blue-600">
-        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Média Água / Dia</span>
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-blue-600" title="Média de água por dia no período. Meta: ${state.metas.agua} ml/dia">
+        <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Água / Dia</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${mediaAgua} <span class="text-sm font-normal text-slate-500">ml</span></div>
-        <span class="text-xs text-blue-600 font-medium">Meta: ${state.metas.agua} ml/dia</span>
+        <span class="text-xs text-blue-600 font-medium">meta ${state.metas.agua} ml</span>
       </div>
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-emerald-600" title="Média do score (0 a 100) das refeições do período filtrado: calorias, proteína, qualidade e semelhança com o plano">
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-emerald-600" title="Média do score (0 a 100) das refeições do período filtrado: calorias, proteína, qualidade e semelhança com o plano. ${scores.length} refeição(ões) pontuada(s)${semScore ? ' · ' + semScore + ' sem score (sem calorias estimadas ou Ceia)' : ''}.">
         <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Score Médio</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${mediaScore === null ? '—' : mediaScore} <span class="text-sm font-semibold ${corScore}">${faixaScore}</span></div>
-        <span class="text-xs text-slate-600 font-medium">${scores.length} refeição(ões) pontuada(s)${semScore ? ' · ' + semScore + ' sem score' : ''}</span>
+        <span class="text-xs text-slate-600 font-medium">${scores.length} pontuada(s)</span>
       </div>
       ${window.scoreCardsHtml ? window.scoreCardsHtml() : ''}
     `;

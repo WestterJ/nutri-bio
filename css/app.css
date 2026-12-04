@@ -210,7 +210,17 @@
 #kpi-cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
 #kpi-cards > * { grid-column: span 12; min-width: 0; }
 @media (min-width: 560px) { #kpi-cards > * { grid-column: span 6; } }
-@media (min-width: 1024px) { #kpi-cards > *:nth-child(-n+4) { grid-column: span 3; } #kpi-cards > *:nth-child(n+5) { grid-column: span 4; } }
+/* 7 cartões em uma linha a partir de 1200 px; abaixo, 2 por linha (o texto longo fica no tooltip) */
+@media (min-width: 900px) and (max-width: 1199px) { #kpi-cards > *:nth-child(-n+4) { grid-column: span 3; } #kpi-cards > *:nth-child(n+5) { grid-column: span 4; } }
+@media (min-width: 1200px) {
+  #kpi-cards { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6rem; }
+  #kpi-cards > * { grid-column: span 1 !important; }
+  #kpi-cards .kpi-card { padding: .7rem .75rem; }
+  #kpi-cards .kpi-card > span { display: block; }
+  #kpi-cards .kpi-card > span:first-child { font-size: .64rem; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  #kpi-cards .kpi-card .text-2xl { font-size: 1.35rem; line-height: 1.7rem; }
+  #kpi-cards .kpi-card .text-xs, #kpi-cards .kpi-card .text-\[11px\] { font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 @media (min-width: 701px) {
   .tabela-cards--diario { min-width: 0 !important; width: 100%; font-size: .8125rem; }
   .tabela-cards--diario th, .tabela-cards--diario td { padding: .4rem .4rem !important; }

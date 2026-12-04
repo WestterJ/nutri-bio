@@ -137,3 +137,6 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 
 ## V58
 - `sugerirMelhorias` devolve também `outras` (até 8): demais candidatos ordenados hábito → plano → já comeu → opção geral (itens que servem à refeição mas que você nunca registrou nela). `19c`: bloco recolhido "Outros (n opções)" dentro de "O que melhorar", com os mesmos botões Adicionar.
+
+## V59
+- Cartões do Diário: 7 em uma linha a partir de 1200 px (4+3 entre 900 e 1199 px, 2 por linha abaixo); rótulos e legendas curtos e os textos longos em `title` (tooltip). Classe `.kpi-card` em `04-diario.js` e `19c-score-diario.js`.

@@ -1,7 +1,7 @@
 // 19c-score-diario.js — V53/V54/V55 (contexto do dia, Score do dia e da semana): score (0 a 100) das refeições lançadas no Diário, com a mesma conta do Cardápio.
 // Aparece na tabela do Diário, no formulário (recalculado ao digitar e quando Texto IA/Foto IA preenchem) e como média nos cartões do topo.
 "use strict";
-(self.__mods=self.__mods||{})['19c-score-diario.js']='V58';
+(self.__mods=self.__mods||{})['19c-score-diario.js']='V59';
 (function () {
   const COR = { 'Ótima': 'bg-emerald-100 text-emerald-800 border-emerald-300', 'Boa': 'bg-sky-100 text-sky-800 border-sky-300', 'Regular': 'bg-amber-100 text-amber-800 border-amber-300', 'Fraca': 'bg-red-100 text-red-800 border-red-300' };
   const slotsBase = () => {
@@ -35,20 +35,23 @@
       const cor = sc => ({ 'Ótima': 'text-emerald-700', 'Boa': 'text-sky-700', 'Regular': 'text-amber-700', 'Fraca': 'text-red-700' }[M.faixa(sc)] || 'text-slate-500');
       const dBr = d => { const [y, m, dd] = d.split('-'); return dd + '/' + m; };
       const hojeTxt = h.estado === 'vazio' ? 'Hoje: sem lançamentos ainda' : `Hoje: em andamento — ${h.pctK}% das kcal · ${h.pctP}% da proteína${h.principais < 3 ? ` · faltam ${3 - h.principais} refeição(ões) principal(is)` : ''}`;
+      const hojeCurto = h.estado === 'vazio' ? 'hoje: sem lançamentos' : `hoje: ${h.pctK}% · ${h.pctP}%`;
       const sem = M.scoreSemana(state.registros, hoje, metas, ob, sb);
       const delta = sem.delta === null ? '' : ` · ${sem.delta > 0 ? '▲' : sem.delta < 0 ? '▼' : '='} ${Math.abs(sem.delta)} vs semana anterior`;
+      const tipDia = `Nota do último dia FECHADO (data passada com café, almoço e jantar lançados): média das refeições + encaixe do dia em calorias e proteína. ${ultimo ? `Último dia fechado: ${dBr(ultimo.data)} · ${ultimo.kcal} kcal · ${ultimo.prot} g de proteína. ` : 'Nenhum dia fechado nos últimos 7 dias. '}${hojeTxt}.`;
+      const tipSem = `Média dos dias fechados dos últimos 7 dias (até ontem): ${sem.n} de 7 dias fechados${sem.parcial && sem.n ? ' (parcial)' : ''}${delta}. É uma nota própria: não altera a nota das refeições nem a do dia.`;
       return `
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-teal-600" title="Nota do último dia FECHADO (data passada com café, almoço e jantar lançados): média das refeições + encaixe do dia em calorias e proteína. Hoje fica 'em andamento'.">
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-teal-600" title="${esc(tipDia)}">
         <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Score do Dia</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${ultimo ? ultimo.score : '—'} <span class="text-sm font-semibold ${ultimo ? cor(ultimo.score) : ''}">${ultimo ? M.faixa(ultimo.score) : ''}</span></div>
-        <span class="text-xs text-slate-600 font-medium block">${ultimo ? `Último dia fechado: ${dBr(ultimo.data)} · ${ultimo.kcal} kcal · ${ultimo.prot} g prot` : 'Nenhum dia fechado nos últimos 7 dias'}</span>
-        <span class="text-[11px] text-slate-500 block mt-0.5">${hojeTxt}</span>
+        <span class="text-xs text-slate-600 font-medium block">${ultimo ? dBr(ultimo.data) + ' · fechado' : 'sem dia fechado'}</span>
+        <span class="text-[11px] text-slate-500 block">${hojeCurto}</span>
       </div>
-      <div class="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-indigo-600" title="Média dos dias fechados dos últimos 7 dias (até ontem). É uma nota própria: não altera a nota das refeições nem a do dia.">
+      <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-indigo-600" title="${esc(tipSem)}">
         <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Score da Semana</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${sem.score === null ? '—' : sem.score} <span class="text-sm font-semibold ${sem.score === null ? '' : cor(sem.score)}">${sem.score === null ? '' : M.faixa(sem.score)}</span></div>
-        <span class="text-xs text-slate-600 font-medium block">${sem.n} de 7 dias fechados${sem.parcial && sem.n ? ' (parcial)' : ''}${delta}</span>
-        <span class="text-[11px] text-slate-500 block mt-0.5">Últimos 7 dias, até ontem</span>
+        <span class="text-xs text-slate-600 font-medium block">${sem.n}/7 dias${sem.parcial && sem.n ? ' (parcial)' : ''}</span>
+        <span class="text-[11px] text-slate-500 block">${sem.delta === null ? 'até ontem' : (sem.delta > 0 ? '▲ ' : sem.delta < 0 ? '▼ ' : '= ') + Math.abs(sem.delta) + ' vs anterior'}</span>
       </div>`;
     } catch (e) { console.warn('Cartões de score não calculados:', e); return ''; }
   };

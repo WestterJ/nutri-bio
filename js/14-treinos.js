@@ -1,6 +1,6 @@
 // 14-treinos.js — Aba Treinos: estimativa de kcal (MET), modal, tabela e resumo
 "use strict";
-(self.__mods=self.__mods||{})['14-treinos.js']='V58';
+(self.__mods=self.__mods||{})['14-treinos.js']='V59';
 
   // --- V34: treinos e objetivo ---
   function garantirEstadoV34() {

@@ -2,7 +2,7 @@
 // "Base" = cópia do estado na última sincronização bem-sucedida. Com ela dá para saber, para cada registro,
 // quem mexeu: só este aparelho, só a nuvem, ou os dois — e se alguém EXCLUIU (sem precisar de marcadores de exclusão).
 "use strict";
-(self.__mods=self.__mods||{})['02a-merge.js']='V58';
+(self.__mods=self.__mods||{})['02a-merge.js']='V59';
 
   function mergeJson(x) { return JSON.stringify(x === undefined ? null : x); }
 

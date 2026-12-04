@@ -1,6 +1,6 @@
 // 05-ia-refeicao.js — IA da refeição: Texto IA e Foto IA (Gemini via função Supabase)
 "use strict";
-(self.__mods=self.__mods||{})['05-ia-refeicao.js']='V58';
+(self.__mods=self.__mods||{})['05-ia-refeicao.js']='V59';
 
   // A estimativa deve usar a API; não inventa uma refeição nem soma palavras-chave offline.
   const GEMINI_MODEL = 'gemini-3.8-flash';

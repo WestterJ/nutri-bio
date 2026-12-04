@@ -1,6 +1,6 @@
 // 02-estado.js — Estado global (state), metas padrão, chaves de armazenamento e variáveis de sincronização
 "use strict";
-(self.__mods=self.__mods||{})['02-estado.js']='V58';
+(self.__mods=self.__mods||{})['02-estado.js']='V59';
 
   const initialRegistros = [];
 
