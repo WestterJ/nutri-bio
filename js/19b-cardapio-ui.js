@@ -1,6 +1,6 @@
 // 19b-cardapio-ui.js — aba "Cardápio da semana" (V51; V52: itens e quantidades, pré-treino opcional, remover/adicionar refeição).
 "use strict";
-(self.__mods=self.__mods||{})['19b-cardapio-ui.js']='V59';
+(self.__mods=self.__mods||{})['19b-cardapio-ui.js']='V60';
 
 window.CardapioUI = (function () {
   const M = window.CardapioMotor;

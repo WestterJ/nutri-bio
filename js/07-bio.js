@@ -1,6 +1,6 @@
 // 07-bio.js — Aba Bioimpedância: tabela, modal e importação de PDF por IA
 "use strict";
-(self.__mods=self.__mods||{})['07-bio.js']='V59';
+(self.__mods=self.__mods||{})['07-bio.js']='V60';
 
   window.salvarCelulaBio = function(id, campo, val) {
     const b = state.bio.find(x => x.id === id);

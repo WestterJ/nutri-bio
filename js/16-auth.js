@@ -1,6 +1,6 @@
 // 16-auth.js — Tela de login: e-mail/senha, Google, criação de conta e recuperação de senha
 "use strict";
-(self.__mods=self.__mods||{})['16-auth.js']='V59';
+(self.__mods=self.__mods||{})['16-auth.js']='V60';
 
   // --- V22: portão de autenticação, recuperação de senha e sessão persistente ---
   const authMessage = $('#auth-message');

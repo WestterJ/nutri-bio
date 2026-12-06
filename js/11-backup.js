@@ -1,6 +1,6 @@
 // 11-backup.js — Backup: restaurar padrão, importar e exportar JSON
 "use strict";
-(self.__mods=self.__mods||{})['11-backup.js']='V59';
+(self.__mods=self.__mods||{})['11-backup.js']='V60';
 
   $('#btn-resetar').onclick = () => {
     customConfirm('Restaurar Padrões', 'Isso apagará todos os dados e retornará ao padrão. Continuar?', () => {

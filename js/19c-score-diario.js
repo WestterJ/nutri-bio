@@ -1,7 +1,7 @@
 // 19c-score-diario.js — V53/V54/V55 (contexto do dia, Score do dia e da semana): score (0 a 100) das refeições lançadas no Diário, com a mesma conta do Cardápio.
 // Aparece na tabela do Diário, no formulário (recalculado ao digitar e quando Texto IA/Foto IA preenchem) e como média nos cartões do topo.
 "use strict";
-(self.__mods=self.__mods||{})['19c-score-diario.js']='V59';
+(self.__mods=self.__mods||{})['19c-score-diario.js']='V60';
 (function () {
   const COR = { 'Ótima': 'bg-emerald-100 text-emerald-800 border-emerald-300', 'Boa': 'bg-sky-100 text-sky-800 border-sky-300', 'Regular': 'bg-amber-100 text-amber-800 border-amber-300', 'Fraca': 'bg-red-100 text-red-800 border-red-300' };
   const slotsBase = () => {
@@ -16,12 +16,21 @@
   const diasMap = () => {
     if (_dias) return _dias; _dias = {}; const hoje = hojeLocal();
     (state.registros || []).forEach(r => { if (!r || !r.data || !(+r.calorias > 0)) return; const d = (_dias[r.data] = _dias[r.data] || { kcal: 0, prot: 0, nomes: new Set() }); d.kcal += +r.calorias || 0; d.prot += +r.proteinas || 0; d.nomes.add(r.refeicao); });
+    (state.registros || []).forEach(r => { if (r && r.data && +r.calorias > 0 && _dias[r.data]) (_dias[r.data].lista = _dias[r.data].lista || []).push(r); });
     Object.keys(_dias).forEach(k => { const d = _dias[k], pr = ['Café da Manhã', 'Almoço', 'Jantar'].filter(n => d.nomes.has(n)).length; d.fechado = k < hoje && pr >= 3; });
     return _dias;
   };
   window.scoreRegistro = function (r, diaExtra) {
     const M = window.CardapioMotor; if (!M || !r) return null;
-    try { return M.pontuarRegistro(r, state.metas || {}, objetivoAtual(), slotsBase(), diaExtra || (r.data ? diasMap()[r.data] : null)); } catch (e) { console.warn('Score não calculado:', e); return null; }
+    try {
+      let dia = diaExtra || null;
+      if (!dia && r.data) {
+        const d = diasMap()[r.data];
+        // V59: hoje (em andamento) — nota de calorias considera o orçamento que sobra no dia
+        dia = d && r.data === hojeLocal() ? { kcal: d.kcal, prot: d.prot, fechado: false, andamento: true, outrosKcal: d.kcal - (+r.calorias || 0), slotsFeitos: (d.lista || []).filter(x => x !== r).map(x => M.SLOT_POR_REFEICAO[x.refeicao]) } : d;
+      }
+      return M.pontuarRegistro(r, state.metas || {}, objetivoAtual(), slotsBase(), dia);
+    } catch (e) { console.warn('Score não calculado:', e); return null; }
   };
   // V55: cartões "Score do dia" e "Score da semana"
   window.scoreCardsHtml = function () {
@@ -69,7 +78,8 @@
     let dia = null;
     if (data && r.calorias > 0) {
       const outros = (state.registros || []).filter(x => x.data === data && x.id !== idEd && +x.calorias > 0), nomes = new Set(outros.map(x => x.refeicao)); nomes.add(r.refeicao);
-      dia = { kcal: outros.reduce((a, x) => a + (+x.calorias || 0), 0) + r.calorias, prot: outros.reduce((a, x) => a + (+x.proteinas || 0), 0) + r.proteinas, fechado: data < hojeLocal() && ['Café da Manhã', 'Almoço', 'Jantar'].every(n => nomes.has(n)) };
+      const hojeF = data === hojeLocal();
+      dia = { andamento: hojeF, slotsFeitos: outros.map(x => window.CardapioMotor.SLOT_POR_REFEICAO[x.refeicao]), outrosKcal: outros.reduce((a, x) => a + (+x.calorias || 0), 0), kcal: outros.reduce((a, x) => a + (+x.calorias || 0), 0) + r.calorias, prot: outros.reduce((a, x) => a + (+x.proteinas || 0), 0) + r.proteinas, fechado: data < hojeLocal() && ['Café da Manhã', 'Almoço', 'Jantar'].every(n => nomes.has(n)) };
     }
     const res = window.scoreRegistro(r, dia);
     if (!res) { box.innerHTML = `<span class="text-xs text-slate-500">${r.refeicao === 'Ceia' ? 'O score não se aplica à Ceia.' : 'O score aparece quando houver calorias estimadas (digite ou use Texto IA / Foto IA).'}</span>`; return; }

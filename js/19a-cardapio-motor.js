@@ -2,7 +2,7 @@
 // Monta 7 dias de refeições a partir de (1) as opções do plano da nutricionista (12/12/2025), com macros ESTIMADOS por ingrediente,
 // (2) as refeições que você mais registra no diário e (3) o seu objetivo e as metas. Cada refeição recebe um score de 0 a 100.
 "use strict";
-(self.__mods=self.__mods||{})['19a-cardapio-motor.js']='V59';
+(self.__mods=self.__mods||{})['19a-cardapio-motor.js']='V60';
 (function (root) {
   // ---------- utilidades ----------
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9% ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -173,7 +173,13 @@
     const kcal = num(m.kcal), prot = num(m.prot), tol = TOL[ctx.objetivo] || TOL.manutencao;
     const rel = alvo.kcal ? (kcal - alvo.kcal) / alvo.kcal : 0;
     const desvio = rel < 0 ? Math.max(0, -rel - tol.baixo) : Math.max(0, rel - tol.alto);
-    const ptsK = 35 * Math.max(0, 1 - desvio / 0.45);
+    let ptsK = 35 * Math.max(0, 1 - desvio / 0.45), orcMotivo = null;
+    // V59: dia EM ANDAMENTO — se a refeição passou do alvo mas ainda cabe no orçamento do dia (meta − o que já foi comido − reserva das refeições que faltam), a nota de calorias vale pelo orçamento
+    const orc = ctx.orcamento;
+    if (orc && kcal > alvo.kcal && orc.admissivel > 0) {
+      const rb = (kcal - orc.admissivel) / orc.admissivel, db = Math.max(0, rb - tol.alto), pb = 35 * Math.max(0, 1 - db / 0.45);
+      if (pb > ptsK) { ptsK = pb; orcMotivo = `Calorias acima do alvo da refeição (${Math.round(kcal)} vs ≈ ${alvo.kcal}), ${rb <= tol.alto ? 'mas cabem' : 'e passam um pouco'} no orçamento de hoje: sobram ≈ ${Math.round(orc.admissivel)} kcal para esta refeição depois de reservar as refeições que faltam.`; }
+    }
     const ratio = alvo.prot ? prot / alvo.prot : 1;
     const fitAbs = ratio >= 0.9 ? 1 : Math.max(0, (ratio - 0.3) / 0.6);
     // V55: densidade de proteína — uma refeição pequena mas rica em proteína (g por kcal na proporção da sua meta) não é punida; precisa ter ao menos metade da proteína esperada
@@ -190,7 +196,7 @@
     const ptsA = m.origem === 'plano' ? 15 : Math.min(15, an.grupos * 3);
     const score = Math.round(ptsKf + ptsP + q + ptsA);
     const motivos = [];
-    motivos.push(desvio === 0 ? `Calorias adequadas para ${(SLOT_POR_ID[m.slot] || {}).nome || 'a refeição'}: ${Math.round(kcal)} (alvo ≈ ${alvo.kcal}).` : `Calorias ${rel > 0 ? 'acima' : 'abaixo'} do esperado: ${Math.round(kcal)} (alvo ≈ ${alvo.kcal}).`);
+    if (orcMotivo) motivos.push(orcMotivo); else motivos.push(desvio === 0 ? `Calorias adequadas para ${(SLOT_POR_ID[m.slot] || {}).nome || 'a refeição'}: ${Math.round(kcal)} (alvo ≈ ${alvo.kcal}).` : `Calorias ${rel > 0 ? 'acima' : 'abaixo'} do esperado: ${Math.round(kcal)} (alvo ≈ ${alvo.kcal}).`);
     motivos.push(fitAbs >= 1 ? `Proteína boa: ${Math.round(prot)} g (alvo ≈ ${alvo.prot} g).` : fitDens >= 1 ? `Proteína boa para o tamanho da refeição: ${Math.round(prot)} g em ${Math.round(kcal)} kcal (rica em proteína, mesmo abaixo do alvo de ${alvo.prot} g).` : `Proteína baixa: ${Math.round(prot)} g (alvo ≈ ${alvo.prot} g).`);
     if (dia) motivos.push(`Contexto do dia (fechado): ${Math.round(ctx.dia.kcal)} kcal (${dia.pctK}% da meta) e ${Math.round(ctx.dia.prot)} g de proteína (${dia.pctP}% da meta) — pesa 40% em calorias e proteína desta refeição.`);
     an.flags.forEach(f => motivos.push(f.txt + '.')); an.bonus.forEach(b => motivos.push(b.txt + '.'));
@@ -204,7 +210,12 @@
     const kcal = num(r.calorias); if (!(kcal > 0)) return null;
     const ativos = Array.from(new Set([...(slotsBase && slotsBase.length ? slotsBase : ['cafe', 'almoco', 'lancheT', 'jantar']), slot]));
     const alvos = alvosDoDia(metas || {}, ativos);
-    return pontuar({ slot, alimentos: r.alimentos, kcal, prot: r.proteinas, carb: r.carboidratos, gord: r.gorduras, origem: 'diario' }, { objetivo: objetivo || 'manutencao', alvos, densProt: densMeta(metas), metas, dia: dia || null });
+    let orcamento = null;
+    if (dia && dia.andamento) {
+      const feitos = new Set(dia.slotsFeitos || []), reserva = ativos.filter(x => x !== slot && !feitos.has(x)).reduce((a, x) => a + ((alvos[x] || {}).kcal || 0), 0);
+      orcamento = { admissivel: (num((metas || {}).calorias) || 2000) - num(dia.outrosKcal) - reserva };
+    }
+    return pontuar({ slot, alimentos: r.alimentos, kcal, prot: r.proteinas, carb: r.carboidratos, gord: r.gorduras, origem: 'diario' }, { objetivo: objetivo || 'manutencao', alvos, densProt: densMeta(metas), metas, dia: dia || null, orcamento });
   }
 
   // ---------- V54: sugestões simples para elevar o score de uma refeição lançada ----------
@@ -316,7 +327,7 @@
     const passado = String(data) < String(hoje), fechado = passado && principais >= 3;
     const estado = fechado ? 'fechado' : (String(data) === String(hoje) ? 'andamento' : 'incompleto');
     const aj = ajusteDia({ kcal, prot }, metas, objetivo), dia = { kcal, prot, fechado };
-    const ps = com.map(r => pontuarRegistro(r, metas, objetivo, slotsBase, dia)).filter(Boolean);
+    const ps = com.map(r => pontuarRegistro(r, metas, objetivo, slotsBase, estado === 'andamento' ? { kcal, prot, fechado: false, andamento: true, outrosKcal: kcal - num(r.calorias), slotsFeitos: com.filter(x => x !== r).map(x => SLOT_POR_REFEICAO[x.refeicao]) } : dia)).filter(Boolean);
     const media = ps.length ? ps.reduce((a, x) => a + x.score, 0) / ps.length : 0;
     const score = fechado ? Math.round(0.5 * media + 25 * aj.fitK + 25 * aj.fitP) : null;
     return { data, estado, score, mediaRefeicoes: Math.round(media), nRefeicoes: com.length, principais, kcal: Math.round(kcal), prot: Math.round(prot), pctK: aj.pctK, pctP: aj.pctP };

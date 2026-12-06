@@ -140,3 +140,6 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 
 ## V59
 - Cartões do Diário: 7 em uma linha a partir de 1200 px (4+3 entre 900 e 1199 px, 2 por linha abaixo); rótulos e legendas curtos e os textos longos em `title` (tooltip). Classe `.kpi-card` em `04-diario.js` e `19c-score-diario.js`.
+
+## V60
+- Dia em andamento (hoje): `pontuarRegistro(..., dia{andamento, outrosKcal, slotsFeitos})` calcula `orcamento.admissivel` = meta − kcal já comidas − alvos das refeições que ainda faltam. Se a refeição passou do alvo mas cabe nesse orçamento (tolerância do objetivo), a nota de calorias vale pelo orçamento (`max` com a nota normal; só vale para refeição acima do alvo, refeição pequena segue a regra normal). Usado em `infoDia` (hoje), `scoreRegistro` (19c, linhas de hoje) e no formulário. Dias passados e fechados não mudam.
