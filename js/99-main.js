@@ -1,6 +1,6 @@
 // 99-main.js — Inicialização: sessão Supabase, carga de dados, bloqueio da tela e registro do service worker
 "use strict";
-(self.__mods=self.__mods||{})['99-main.js']='V60';
+(self.__mods=self.__mods||{})['99-main.js']='V61';
 
   (async function initSupabaseSession(){
     if (!supabaseConfig.url || !supabaseConfig.key || !window.supabase) return;

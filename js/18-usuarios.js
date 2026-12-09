@@ -3,7 +3,7 @@
 // quem é administrador e quem pode usar IA é do banco; aqui o navegador só mostra o resultado, e a Edge Function barra no servidor).
 // V50: o administrador libera/bloqueia a IA por usuário. Sem a migração V50 no banco, a IA continua liberada como antes.
 "use strict";
-(self.__mods=self.__mods||{})['18-usuarios.js']='V60';
+(self.__mods=self.__mods||{})['18-usuarios.js']='V61';
 
 window.NutriUsuarios = (function () {
   const st = { isAdmin: false, ai: false, ready: false, users: [], usage: [], recent: [], err: '', seq: 0, last: 0, busy: false };

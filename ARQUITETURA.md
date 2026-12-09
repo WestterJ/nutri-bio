@@ -143,3 +143,6 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 
 ## V60
 - Dia em andamento (hoje): `pontuarRegistro(..., dia{andamento, outrosKcal, slotsFeitos})` calcula `orcamento.admissivel` = meta − kcal já comidas − alvos das refeições que ainda faltam. Se a refeição passou do alvo mas cabe nesse orçamento (tolerância do objetivo), a nota de calorias vale pelo orçamento (`max` com a nota normal; só vale para refeição acima do alvo, refeição pequena segue a regra normal). Usado em `infoDia` (hoje), `scoreRegistro` (19c, linhas de hoje) e no formulário. Dias passados e fechados não mudam.
+
+## V61
+- Treinos: cardio "Escada" em `TR_CARDIOS`, na tabela de MET (`CARD`, 9) em `14-treinos.js` e no `<select id="tr-cardio-tipo">` do `index.html`.

@@ -1,6 +1,6 @@
 // 09-ia-analise.js — Análise de IA da alimentação por período e histórico (tabela ia_analises)
 "use strict";
-(self.__mods=self.__mods||{})['09-ia-analise.js']='V60';
+(self.__mods=self.__mods||{})['09-ia-analise.js']='V61';
 
   // --- V36: análise de IA da alimentação ---
   const IA_ANALISE_PROMPT = 'Você é um assistente de nutrição que analisa um diário alimentar em português do Brasil. Os números já foram calculados pelo aplicativo: use-os como estão e não refaça contas. Considere o objetivo (manutenção, perda de peso, ganho de massa ou recomposição), as metas, os treinos e a evolução da bioimpedância. Seja específico e prático: cite números e alimentos reais do diário. Se houver poucos dias com registro (menos de 5) ou refeições sem estimativa, diga que a análise é limitada e priorize melhorar o registro. Não faça diagnóstico nem prescreva dietas restritivas; não sugira déficit calórico maior que cerca de 20% do gasto nem ingestão abaixo da TMB; para condições de saúde ou mudanças importantes, recomende nutricionista ou médico. Tom respeitoso e neutro, sem culpar. No máximo 4 itens por lista, frases curtas.';

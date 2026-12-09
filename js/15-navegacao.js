@@ -1,6 +1,6 @@
 // 15-navegacao.js — Menu lateral (V40), navegação entre abas e refreshAll
 "use strict";
-(self.__mods=self.__mods||{})['15-navegacao.js']='V60';
+(self.__mods=self.__mods||{})['15-navegacao.js']='V61';
 
   const tabs = {
     'btn-tab-diario': 'view-diario', 'btn-tab-metas-nutri': 'view-metas-nutri', 'btn-tab-medidas': 'view-medidas',

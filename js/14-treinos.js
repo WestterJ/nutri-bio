@@ -1,6 +1,6 @@
 // 14-treinos.js — Aba Treinos: estimativa de kcal (MET), modal, tabela e resumo
 "use strict";
-(self.__mods=self.__mods||{})['14-treinos.js']='V60';
+(self.__mods=self.__mods||{})['14-treinos.js']='V61';
 
   // --- V34: treinos e objetivo ---
   function garantirEstadoV34() {
@@ -28,7 +28,7 @@
   }
   function kcalPorBloco(t) {
     const MUSC = { leve: 3.5, moderada: 5, intensa: 6 };
-    const CARD = { 'Caminhada': 3.8, 'Corrida / esteira': 9, 'Bicicleta': 7, 'Elíptico': 5, 'Outro': 5 };
+    const CARD = { 'Caminhada': 3.8, 'Corrida / esteira': 9, 'Bicicleta': 7, 'Elíptico': 5, 'Escada': 9, 'Outro': 5 }; // V61: Escada = máquina de escada/stairmaster (MET ≈ 9)
     const m = (MUSC[t.intensidade] || 5) - 1, c = (CARD[t.cardioTipo] || 5) - 1, p = pesoReferencia(); // MET líquido: tira o repouso
     return { musc: Math.round(p * m * (Number(t.minMusc) || 0) / 60), cardio: Math.round(p * c * (Number(t.minCardio) || 0) / 60) };
   }
@@ -92,7 +92,7 @@
   };
   // ---------- V41: edição direta na tabela, botão Copiar e filtros (período e tipo de treino) ----------
   const TR_TIPOS = ['Musculação A', 'Musculação B', 'Musculação C', 'Musculação D', 'Musculação (geral)', 'Só cardio'];
-  const TR_CARDIOS = ['Caminhada', 'Corrida / esteira', 'Bicicleta', 'Elíptico', 'Outro'];
+  const TR_CARDIOS = ['Caminhada', 'Corrida / esteira', 'Bicicleta', 'Elíptico', 'Escada', 'Outro'];
   const TR_INTENS = [['leve', 'Leve'], ['moderada', 'Moderada'], ['intensa', 'Intensa']];
 
   function treinosFiltrados() {

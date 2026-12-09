@@ -1,7 +1,7 @@
 // 19c-score-diario.js — V53/V54/V55 (contexto do dia, Score do dia e da semana): score (0 a 100) das refeições lançadas no Diário, com a mesma conta do Cardápio.
 // Aparece na tabela do Diário, no formulário (recalculado ao digitar e quando Texto IA/Foto IA preenchem) e como média nos cartões do topo.
 "use strict";
-(self.__mods=self.__mods||{})['19c-score-diario.js']='V60';
+(self.__mods=self.__mods||{})['19c-score-diario.js']='V61';
 (function () {
   const COR = { 'Ótima': 'bg-emerald-100 text-emerald-800 border-emerald-300', 'Boa': 'bg-sky-100 text-sky-800 border-sky-300', 'Regular': 'bg-amber-100 text-amber-800 border-amber-300', 'Fraca': 'bg-red-100 text-red-800 border-red-300' };
   const slotsBase = () => {
