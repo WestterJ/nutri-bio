@@ -1,6 +1,0 @@
-V57
-- Se o app mostrar telas misturadas (ex.: cabeçalho V56 com formulário antigo), era publicação parcial/cache do GitHub Pages. Agora os arquivos são chamados com ?v=V57 e o app se recarrega sozinho se detectar arquivo de outra versão; se persistir, avisa quais arquivos estão desatualizados.
-- PUBLIQUE TODOS os arquivos do zip (incluindo js/ e css/ e service-worker.js).
-- Cartões do topo do Diário: 4 em cima e 3 de score embaixo, ocupando a largura toda.
-- Tabela do Diário mais compacta: fonte menor, Refeição e Observação quebram linha, botões Copiar/Editar/Excluir empilhados; cabe sem rolagem em telas largas.
-- "O que melhorar" vem recolhido (como "Por quê?").

@@ -1,3 +1,0 @@
-V58
-- "O que melhorar" ganhou "Outros (8 opções)": mais variedade, ordenada por hábito, plano, já comeu nesta refeição e, por último, opções gerais adequadas à refeição. Vem recolhido. A previsão "até ~N" continua considerando só as 3 principais.
-Publique todos os arquivos do zip.

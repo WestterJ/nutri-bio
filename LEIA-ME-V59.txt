@@ -1,3 +1,0 @@
-V59
-- Cartões do topo do Diário cabem em uma linha (telas a partir de 1200 px); textos longos agora aparecem ao passar o mouse (tooltip). Em telas menores: 4 + 3 ou 2 por linha.
-Publique todos os arquivos do zip.
