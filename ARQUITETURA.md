@@ -152,3 +152,6 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 - `css/tw.css`: classes do Tailwind usadas pelo app, **geradas** com `core/tools/tailwind` (`theme-extra-nutri.css`). Classe nova? Gere de novo e suba o `?v=`.
 - `js/20-layout.js`: preenche os ícones da base (`data-icon`).
 - Base comum: `../core/css/tokens.css`, `../core/css/components.css`, `../core/js/icons.js`.
+
+## Backend
+Os scripts SQL e a função de IA ficam no repositório privado `nutri-apps-backend` (pasta `supabase/`). Mudanças no banco: nova migração lá.
