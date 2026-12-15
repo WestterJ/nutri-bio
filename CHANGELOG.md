@@ -2,6 +2,12 @@
 
 Reúne os antigos arquivos LEIA-ME (mais recente primeiro). Novas versões: acrescentar no topo.
 
+## V62 — base comum (15/12/2026)
+- Fonte Inter e cores da família de apps (westterj.github.io/core); menu lateral marinho com o item ativo marcado em dourado; "Novo lançamento" em verde (destaque do Diário).
+- Ícones desenhados no menu, na barra inferior e no botão de tema, no lugar dos emojis.
+- Tailwind sem CDN: as classes usadas estão em css/tw.css, gerado uma vez (abre mais rápido e funciona offline). Chart.js e Supabase com versão fixa.
+- Nenhuma regra de dados, sincronização, IA ou relatório mudou.
+
 ## LEIA-ME-V61
 
 ```text

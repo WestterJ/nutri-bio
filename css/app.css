@@ -239,3 +239,22 @@
   .tabela-cards--diario thead th:last-child { background: #003a70; z-index: 11; }
   html.dark .tabela-cards--diario td:last-child { background: #1e293b; }
 }
+
+/* ===== V62: base comum (westterj.github.io/core) — fonte, menu lateral marinho e destaque verde ===== */
+body { font-family: var(--font); }
+[data-icon] { display: inline-grid; place-items: center; }
+.nav-ico .c-icon, .bb-ico .c-icon, .bb-plus .c-icon, .mobile-menu-btn .c-icon, #btn-tema .c-icon { width: 20px; height: 20px; }
+.mobile-menu-btn { place-items: center; }
+:root { --sb-bg: var(--brand-bg); --sb-ink: #dbe6f3; --sb-active: rgba(255,255,255,.12); }
+html.dark { --sb-bg: var(--brand-bg); --sb-ink: #dbe6f3; }
+.app-sidebar, html.dark .app-sidebar { border-right: 0; }
+.nav-btn { font-weight: 500; }
+.nav-btn:hover, html.dark .nav-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav-btn.active, #btn-tab-relatorio.active { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 3px 0 0 var(--brand-stripe); }
+.sidebar-launch { background: var(--accent); color: #fff; }
+.sidebar-launch:hover { background: var(--accent-strong); }
+.sidebar-divider, html.dark .sidebar-divider { background: rgba(255,255,255,.1); }
+.sidebar-foot, html.dark .sidebar-foot { border-top-color: rgba(255,255,255,.1); }
+.sidebar-collapse-btn, html.dark .sidebar-collapse-btn { color: rgba(255,255,255,.7); }
+.sidebar-versao { color: rgba(255,255,255,.6); }
+.fab-novo { background: var(--accent); color: #fff; }
