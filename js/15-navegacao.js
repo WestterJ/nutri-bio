@@ -1,6 +1,6 @@
 // 15-navegacao.js — Menu lateral (V40), navegação entre abas e refreshAll
 "use strict";
-(self.__mods=self.__mods||{})['15-navegacao.js']='V61';
+(self.__mods=self.__mods||{})['15-navegacao.js']='V62';
 
   const tabs = {
     'btn-tab-diario': 'view-diario', 'btn-tab-metas-nutri': 'view-metas-nutri', 'btn-tab-medidas': 'view-medidas',
@@ -36,7 +36,7 @@
     b.setAttribute('aria-expanded', String(!rec));
     const rotulo = mob ? 'Fechar menu' : rec ? 'Expandir menu' : 'Recolher menu';
     b.title = rotulo;
-    b.querySelector('.nav-ico').textContent = rec ? '»' : '«';
+    b.querySelector('.nav-ico').style.transform = rec ? 'scaleX(-1)' : '';
     b.querySelector('.nav-label').textContent = rotulo;
   }
   mqMobile.addEventListener('change', sincronizarBotaoRecolher);

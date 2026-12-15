@@ -146,3 +146,9 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 
 ## V61
 - Treinos: cardio "Escada" em `TR_CARDIOS`, na tabela de MET (`CARD`, 9) em `14-treinos.js` e no `<select id="tr-cardio-tipo">` do `index.html`.
+
+
+## V62 — base comum
+- `css/tw.css`: classes do Tailwind usadas pelo app, **geradas** com `core/tools/tailwind` (`theme-extra-nutri.css`). Classe nova? Gere de novo e suba o `?v=`.
+- `js/20-layout.js`: preenche os ícones da base (`data-icon`).
+- Base comum: `../core/css/tokens.css`, `../core/css/components.css`, `../core/js/icons.js`.

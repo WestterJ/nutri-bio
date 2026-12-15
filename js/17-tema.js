@@ -1,6 +1,6 @@
 // 17-tema.js — Tema claro, escuro ou automático (segue o aparelho)
 "use strict";
-(self.__mods=self.__mods||{})['17-tema.js']='V61';
+(self.__mods=self.__mods||{})['17-tema.js']='V62';
 
   const TEMA_KEY = 'nutri_tema';
   const TEMAS = ['auto', 'claro', 'escuro'];
@@ -15,10 +15,10 @@
   function aplicarTema(redesenhar) {
     const t = temaEscolhido();
     const escuro = t === 'escuro' || (t === 'auto' && !!(mqTemaEscuro && mqTemaEscuro.matches));
-    document.documentElement.classList.toggle('dark', escuro);
+    document.documentElement.classList.toggle('dark', escuro); document.documentElement.setAttribute('data-theme', escuro ? 'dark' : 'light');
     const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', '#003a70');
     const b = $('#btn-tema');
-    if (b) { b.textContent = TEMA_INFO[t][0]; b.title = TEMA_INFO[t][1]; b.setAttribute('aria-label', TEMA_INFO[t][1] + '. Toque para alternar.'); }
+    if (b) { const ic = { auto: 'sparkles', claro: 'sun', escuro: 'moon' }[t]; if (window.CoreIcons) b.innerHTML = CoreIcons.icon(ic); else b.textContent = TEMA_INFO[t][0]; b.title = TEMA_INFO[t][1]; b.setAttribute('aria-label', TEMA_INFO[t][1] + '. Toque para alternar.'); }
     if (window.Chart) { Chart.defaults.color = escuro ? '#cbd5e1' : '#475569'; Chart.defaults.borderColor = escuro ? 'rgba(148,163,184,.25)' : 'rgba(0,0,0,.1)'; }
     if (redesenhar) { try { if (typeof renderGraficos === 'function' && $('#chart-peso')) renderGraficos(); } catch (e) { /* gráficos serão redesenhados ao abrir a aba */ } }
   }
