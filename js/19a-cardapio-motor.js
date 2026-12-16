@@ -2,7 +2,7 @@
 // Monta 7 dias de refeições a partir de (1) as opções do plano da nutricionista (12/12/2025), com macros ESTIMADOS por ingrediente,
 // (2) as refeições que você mais registra no diário e (3) o seu objetivo e as metas. Cada refeição recebe um score de 0 a 100.
 "use strict";
-(self.__mods=self.__mods||{})['19a-cardapio-motor.js']='V62';
+(self.__mods=self.__mods||{})['19a-cardapio-motor.js']='V63';
 (function (root) {
   // ---------- utilidades ----------
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9% ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -29,36 +29,36 @@
   // Tolerância de calorias por objetivo (fração abaixo / acima do esperado da refeição sem perder pontos).
   const TOL = { ganho: { baixo: 0.20, alto: 0.35 }, perda: { baixo: 0.30, alto: 0.10 }, manutencao: { baixo: 0.15, alto: 0.15 }, recomposicao: { baixo: 0.18, alto: 0.18 } };
 
-  // ---------- catálogo de alimentos padronizados (valores aproximados, estilo tabela TACO) ----------
+  // ---------- catálogo de alimentos padronizados (V62: valores da TACO 4ª ed. — NEPA/UNICAMP, 2011 — quando existem; demais itens: rótulo/estimativa, ver FONTES_ALIMENTOS.md) ----------
   // id: [nome, grupo, unidade, passo, quantidade padrão, kcal, prot, carb, gord, referência da quantidade (100 = por 100 g/mL; 1 = por unidade), vermelha?]
   const GRUPOS = { prot: 'Carnes, peixes e ovos', lat: 'Laticínios e whey', carb: 'Carboidratos', leg: 'Leguminosas', veg: 'Frutas e vegetais', ext: 'Gorduras, sementes e extras', out: 'Outros (vida real)' };
   const CAT = {
     frango: ['Peito de frango grelhado', 'prot', 'g', 10, 120, 159, 32, 0, 2.5, 100], patinho: ['Patinho grelhado', 'prot', 'g', 10, 120, 219, 35.9, 0, 7.3, 100, 1],
     contra: ['Contrafilé grelhado', 'prot', 'g', 10, 120, 278, 32, 0, 16, 100, 1], moida: ['Carne moída refogada', 'prot', 'g', 10, 100, 192, 25, 0, 10, 100, 1],
-    panela: ['Carne de panela magra', 'prot', 'g', 10, 120, 200, 28.3, 0, 8.8, 100, 1], lombo: ['Lombo suíno assado', 'prot', 'g', 10, 100, 200, 32, 0, 7.5, 100],
-    peixe: ['Tilápia grelhada', 'prot', 'g', 10, 120, 128, 25, 0, 2.5, 100], coxa: ['Coxa e sobrecoxa assadas sem pele', 'prot', 'g', 10, 150, 180, 22, 0, 9.8, 100],
-    atum: ['Atum em água', 'prot', 'g', 10, 80, 118, 25, 0, 1, 100], frangoDesf: ['Frango desfiado', 'prot', 'col. sopa', 1, 2, 33, 6.2, 0, 0.75, 1],
+    panela: ['Carne de panela magra', 'prot', 'g', 10, 120, 194, 29.7, 0, 7.4, 100, 1], lombo: ['Lombo suíno assado', 'prot', 'g', 10, 100, 210, 35.7, 0, 6.4, 100],
+    peixe: ['Tilápia grelhada', 'prot', 'g', 10, 120, 128, 25, 0, 2.5, 100], coxa: ['Coxa e sobrecoxa assadas sem pele', 'prot', 'g', 10, 150, 200, 28.1, 0, 8.9, 100],
+    atum: ['Atum em água', 'prot', 'g', 10, 80, 118, 25, 0, 1, 100], frangoDesf: ['Frango desfiado', 'prot', 'col. sopa', 1, 2, 32, 6.4, 0, 0.5, 1],
     carneDesf: ['Carne desfiada', 'prot', 'col. sopa', 1, 4, 40, 6, 0, 1.75, 1, 1], espetinho: ['Espetinho de carne magra', 'prot', 'un', 1, 1, 170, 26, 0, 7, 1, 1],
-    almondega: ['Almôndega média', 'prot', 'un', 1, 3, 77, 7.3, 2.7, 4, 1, 1], ovo: ['Ovo', 'prot', 'un', 1, 2, 72, 6.3, 0.4, 5, 1],
-    queijoFresco: ['Queijo fresco', 'lat', 'fatia de 30 g', 1, 1, 80, 5.4, 1, 6, 1], mucarela: ['Muçarela', 'lat', 'fatia', 1, 1, 60, 4.3, 0.5, 4.5, 1],
+    almondega: ['Almôndega média', 'prot', 'un', 1, 3, 77, 7.3, 2.7, 4, 1, 1], ovo: ['Ovo', 'prot', 'un', 1, 2, 73, 6.7, 0.3, 4.8, 1],
+    queijoFresco: ['Queijo fresco', 'lat', 'fatia de 30 g', 1, 1, 79, 5.2, 1.0, 6.1, 1], mucarela: ['Muçarela', 'lat', 'fatia', 1, 1, 59, 4.1, 0.5, 4.5, 1],
     coalho: ['Espetinho de queijo coalho', 'lat', 'un', 1, 1, 150, 10, 1, 11, 1], requeijao: ['Requeijão light', 'lat', 'col. sobremesa', 1, 1, 22, 1.2, 1, 1.5, 1],
-    reqZero: ['Requeijão zero lactose light', 'lat', 'col. sopa', 1, 1, 30, 1.6, 1.4, 2, 1], iogDesn: ['Iogurte desnatado natural', 'lat', 'pote', 0.5, 1, 80, 6, 10, 0.5, 1],
+    reqZero: ['Requeijão zero lactose light', 'lat', 'col. sopa', 1, 1, 30, 1.6, 1.4, 2, 1], iogDesn: ['Iogurte desnatado natural', 'lat', 'pote', 0.5, 1, 70, 6.5, 9.9, 0.5, 1],
     iogGrego: ['Iogurte grego', 'lat', 'pote de 100 g', 0.5, 1, 100, 8, 6, 5, 1], coalhada: ['Coalhada triplo zero', 'lat', 'xícara', 0.5, 1, 70, 8, 8, 0, 1],
     leite: ['Leite desnatado', 'lat', 'mL', 50, 200, 35, 3.4, 5, 0.1, 100], whey: ['Whey isolado', 'lat', 'scoop de 30 g', 0.5, 0.5, 110, 27, 1, 0.4, 1],
-    arroz: ['Arroz cozido', 'carb', 'g', 10, 100, 128, 2.6, 27, 0.5, 100], mandioca: ['Mandioca cozida', 'carb', 'g', 10, 100, 125, 0.6, 30, 0.3, 100],
-    batata: ['Batata inglesa cozida', 'carb', 'g', 10, 120, 77, 2, 17.5, 0.1, 100], batataDoce: ['Batata-doce cozida', 'carb', 'g', 10, 120, 77, 1.2, 18.3, 0.1, 100],
-    macarrao: ['Macarrão cozido', 'carb', 'g', 10, 80, 156, 5.4, 31, 0.8, 100], milho: ['Milho refogado', 'carb', 'g', 10, 100, 110, 3.2, 19, 2.5, 100],
-    paoFrances: ['Pão francês', 'carb', 'un', 0.5, 1, 150, 4.8, 29, 1.8, 1], paoForma: ['Pão de forma sem açúcar', 'carb', 'fatia', 1, 1, 65, 2.1, 12, 0.9, 1], paoInt: ['Pão integral', 'carb', 'fatia', 1, 1, 62, 2.6, 11, 1, 1],
+    arroz: ['Arroz cozido', 'carb', 'g', 10, 100, 128, 2.5, 28.1, 0.2, 100], mandioca: ['Mandioca cozida', 'carb', 'g', 10, 100, 125, 0.6, 30.1, 0.3, 100],
+    batata: ['Batata inglesa cozida', 'carb', 'g', 10, 120, 52, 1.2, 11.9, 0.0, 100], batataDoce: ['Batata-doce cozida', 'carb', 'g', 10, 120, 77, 0.6, 18.4, 0.1, 100],
+    macarrao: ['Macarrão cozido', 'carb', 'g', 10, 80, 156, 5.4, 31, 0.8, 100], milho: ['Milho refogado', 'carb', 'g', 10, 100, 98, 3.2, 17.1, 2.4, 100],
+    paoFrances: ['Pão francês', 'carb', 'un', 0.5, 1, 150, 4.0, 29.3, 1.6, 1], paoForma: ['Pão de forma sem açúcar', 'carb', 'fatia', 1, 1, 65, 2.1, 12, 0.9, 1], paoInt: ['Pão integral', 'carb', 'fatia', 1, 1, 63, 2.4, 12.5, 0.9, 1],
     tapiocaGoma: ['Goma de tapioca', 'carb', 'col. sopa', 1, 2, 50, 0, 12.4, 0, 1], peta: ['Peta', 'carb', 'un', 1, 4, 25, 0.25, 4.5, 0.6, 1], rap10: ['Rap 10', 'carb', 'un', 1, 1, 130, 3.5, 24, 2.5, 1],
-    aveiaFlocos: ['Aveia em flocos finos', 'carb', 'col. sopa', 1, 1, 39, 1.4, 6.7, 0.8, 1], farelo: ['Farelo de aveia', 'carb', 'col. sopa', 1, 1, 25, 1.7, 6.6, 0.7, 1], panqueca: ['Panqueca de aveia salgada', 'carb', 'un', 1, 1, 150, 9, 8, 7.8, 1],
-    feijao: ['Feijão carioca cozido', 'leg', 'g', 10, 86, 76, 4.8, 13.7, 0.5, 100], grao: ['Grão-de-bico cozido', 'leg', 'g', 10, 45, 164, 8.7, 27, 2.4, 100], lentilha: ['Lentilha cozida', 'leg', 'g', 10, 60, 116, 8.3, 20, 0.7, 100],
-    fruta: ['Fruta', 'veg', 'porção', 0.5, 1, 60, 0.8, 15, 0.2, 1], banana: ['Banana', 'veg', 'un', 0.5, 1, 60, 0.8, 15.5, 0.2, 1], maca: ['Maçã pequena', 'veg', 'un', 0.5, 1, 55, 0.2, 14.8, 0.2, 1],
-    salada: ['Salada crua e cozida', 'veg', 'g', 10, 150, 27, 1.7, 5.3, 0.2, 100], legumes: ['Legumes cozidos', 'veg', 'g', 10, 150, 27, 1, 5.3, 0.2, 100],
+    aveiaFlocos: ['Aveia em flocos finos', 'carb', 'col. sopa', 1, 1, 39, 1.4, 6.7, 0.9, 1], farelo: ['Farelo de aveia', 'carb', 'col. sopa', 1, 1, 25, 1.7, 6.6, 0.7, 1], panqueca: ['Panqueca de aveia salgada', 'carb', 'un', 1, 1, 150, 9, 8, 7.8, 1],
+    feijao: ['Feijão carioca cozido', 'leg', 'g', 10, 86, 76, 4.8, 13.6, 0.5, 100], grao: ['Grão-de-bico cozido', 'leg', 'g', 10, 45, 164, 8.7, 27, 2.4, 100], lentilha: ['Lentilha cozida', 'leg', 'g', 10, 60, 93, 6.3, 16.3, 0.5, 100],
+    fruta: ['Fruta', 'veg', 'porção', 0.5, 1, 60, 0.8, 15, 0.2, 1], banana: ['Banana', 'veg', 'un', 0.5, 1, 59, 0.8, 15.6, 0.1, 1], maca: ['Maçã pequena', 'veg', 'un', 0.5, 1, 55, 0.2, 14.8, 0.2, 1],
+    salada: ['Salada crua e cozida', 'veg', 'g', 10, 150, 27, 1.7, 5.3, 0.2, 100], legumes: ['Legumes cozidos', 'veg', 'g', 10, 150, 23, 1.3, 4.7, 0.3, 100],
     azeiteSob: ['Azeite extra virgem', 'ext', 'col. sobremesa', 1, 1, 70, 0, 0, 8, 1], azeiteCha: ['Fio de azeite', 'ext', 'col. chá', 1, 1, 36, 0, 0, 4, 1], mix: ['Mix funcional', 'ext', 'col. sopa', 1, 1, 62, 2.6, 3.5, 4.8, 1],
     chia: ['Chia', 'ext', 'col. sopa', 0.5, 1, 49, 1.7, 4.2, 3.1, 1], cacau: ['Cacau em pó 50%', 'ext', 'col. chá', 1, 1, 8, 0.6, 1, 0.4, 1], geleia: ['Geleia 100% fruta', 'ext', 'col. sopa', 1, 1, 40, 0.1, 10, 0, 1],
     pastaAmend: ['Pasta de amendoim', 'ext', 'col. sopa', 1, 1, 90, 3.8, 3, 7.5, 1], cafe: ['Café ou chá sem açúcar', 'ext', 'xícara', 1, 1, 2, 0.1, 0, 0, 1], acucar: ['Açúcar', 'ext', 'col. chá', 1, 1, 20, 0, 5, 0, 1],
-    coxinha: ['Coxinha', 'out', 'un', 1, 1, 250, 9, 28, 11, 1], pastel: ['Pastel frito', 'out', 'un', 1, 1, 300, 9, 30, 16, 1], paoQueijo: ['Pão de queijo', 'out', 'un', 1, 1, 85, 2, 8, 5, 1],
-    brigadeiro: ['Brigadeiro', 'out', 'un', 1, 1, 90, 1, 12, 4, 1], bolo: ['Bolo simples', 'out', 'fatia', 1, 1, 190, 3, 30, 6, 1], refri: ['Refrigerante', 'out', 'lata', 1, 1, 140, 0, 35, 0, 1]
+    coxinha: ['Coxinha', 'out', 'un', 1, 1, 255, 8.6, 31.1, 10.6, 1], pastel: ['Pastel frito', 'out', 'un', 1, 1, 310, 8.1, 35.0, 16.1, 1], paoQueijo: ['Pão de queijo', 'out', 'un', 1, 1, 91, 1.3, 8.6, 6.2, 1],
+    brigadeiro: ['Brigadeiro', 'out', 'un', 1, 1, 90, 1, 12, 4, 1], bolo: ['Bolo simples', 'out', 'fatia', 1, 1, 190, 3, 30, 6, 1], refri: ['Refrigerante', 'out', 'lata', 1, 1, 119, 0, 30.5, 0, 1]
   };
   const fmtQ = q => String(Math.round(q * 100) / 100).replace('.', ',');
   const catInfo = id => { const c = CAT[id]; if (!c) throw new Error('alimento desconhecido: ' + id); return { id, nome: c[0], grupo: c[1], un: c[2], passo: c[3], padrao: c[4], k: c[5], p: c[6], c: c[7], g: c[8], ref: c[9], vermelha: !!c[10] }; };

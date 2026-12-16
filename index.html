@@ -3,19 +3,19 @@
 <head>
   <!-- Diário Nutricional V62 (base comum) — antes V61 (base V40): menu lateral, relatório por período, cardio sem tempo, IA com novas tentativas (V42: uma chamada só, contagem em segundos e log ia_logs). Ver ARQUITETURA.md. -->
 <meta charset="UTF-8">
-<meta name="app-version" content="V62">
+<meta name="app-version" content="V63">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Diário Nutricional V62</title>
+<title>Diário Nutricional V63</title>
 <script>try{var t=localStorage.getItem('nutri_tema');if(t==='escuro'||((!t||t==='auto')&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme',document.documentElement.classList.contains('dark')?'dark':'light')}catch(e){}</script>
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../core/css/tokens.css?v=1.1.0">
 <link rel="stylesheet" href="../core/css/components.css?v=1.1.0">
-<link rel="stylesheet" href="css/tw.css?v=V62">
+<link rel="stylesheet" href="css/tw.css?v=V63">
 <script src="../core/js/icons.js?v=1.1.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="css/app.css?v=V62">
+<link rel="stylesheet" href="css/app.css?v=V63">
   <meta name="theme-color" content="#003a70">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -63,7 +63,7 @@
       <img src="icons/icon-192.png" alt="" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shrink-0 ring-1 ring-white/25">
       <div class="min-w-0">
         <h1 class="text-base md:text-xl font-bold tracking-tight truncate">Diário Nutricional<span class="hidden sm:inline"> & Bioimpedância</span></h1>
-        <small id="app-version" class="hidden sm:block opacity-80 text-xs">Versão V62</small>
+        <small id="app-version" class="hidden sm:block opacity-80 text-xs">Versão V63</small>
       </div>
     </div>
     <div class="flex items-center gap-2 shrink-0">
@@ -96,7 +96,7 @@
     </nav>
     <div class="sidebar-foot">
       <button type="button" id="sidebar-toggle" class="nav-btn sidebar-collapse-btn" aria-expanded="true" aria-controls="app-sidebar" title="Recolher menu"><span class="nav-ico" data-icon="chevronsLeft"></span><span class="nav-label">Recolher menu</span></button>
-      <div id="sidebar-versao" class="sidebar-versao" aria-label="Versão do app">Versão V62</div>
+      <div id="sidebar-versao" class="sidebar-versao" aria-label="Versão do app">Versão V63</div>
     </div>
   </aside>
   <button type="button" id="fab-novo" class="fab-novo no-print" aria-label="Novo lançamento" title="Novo lançamento"><span data-icon="plus"></span></button>
@@ -875,30 +875,30 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="./supabase-config.js"></script>
-<script src="js/00-config.js?v=V62"></script>
-<script src="js/01-utils.js?v=V62"></script>
-<script src="js/02-estado.js?v=V62"></script>
-<script src="js/02a-merge.js?v=V62"></script>
-<script src="js/03-nuvem.js?v=V62"></script>
-<script src="js/04-diario.js?v=V62"></script>
-<script src="js/05-ia-refeicao.js?v=V62"></script>
-<script src="js/06-medidas.js?v=V62"></script>
-<script src="js/07-bio.js?v=V62"></script>
-<script src="js/08-graficos.js?v=V62"></script>
-<script src="js/09-ia-analise.js?v=V62"></script>
-<script src="js/10-relatorio.js?v=V62"></script>
-<script src="js/11-backup.js?v=V62"></script>
-<script src="js/12-metas.js?v=V62"></script>
-<script src="js/13-sync-supabase.js?v=V62"></script>
-<script src="js/14-treinos.js?v=V62"></script>
-<script src="js/15-navegacao.js?v=V62"></script>
-<script src="js/16-auth.js?v=V62"></script>
-<script src="js/17-tema.js?v=V62"></script>
-<script src="js/18-usuarios.js?v=V62"></script>
-<script src="js/19a-cardapio-motor.js?v=V62"></script>
-<script src="js/19b-cardapio-ui.js?v=V62"></script>
-<script src="js/19c-score-diario.js?v=V62"></script>
-<script src="js/20-layout.js?v=V62"></script>
-<script src="js/99-main.js?v=V62"></script>
+<script src="js/00-config.js?v=V63"></script>
+<script src="js/01-utils.js?v=V63"></script>
+<script src="js/02-estado.js?v=V63"></script>
+<script src="js/02a-merge.js?v=V63"></script>
+<script src="js/03-nuvem.js?v=V63"></script>
+<script src="js/04-diario.js?v=V63"></script>
+<script src="js/05-ia-refeicao.js?v=V63"></script>
+<script src="js/06-medidas.js?v=V63"></script>
+<script src="js/07-bio.js?v=V63"></script>
+<script src="js/08-graficos.js?v=V63"></script>
+<script src="js/09-ia-analise.js?v=V63"></script>
+<script src="js/10-relatorio.js?v=V63"></script>
+<script src="js/11-backup.js?v=V63"></script>
+<script src="js/12-metas.js?v=V63"></script>
+<script src="js/13-sync-supabase.js?v=V63"></script>
+<script src="js/14-treinos.js?v=V63"></script>
+<script src="js/15-navegacao.js?v=V63"></script>
+<script src="js/16-auth.js?v=V63"></script>
+<script src="js/17-tema.js?v=V63"></script>
+<script src="js/18-usuarios.js?v=V63"></script>
+<script src="js/19a-cardapio-motor.js?v=V63"></script>
+<script src="js/19b-cardapio-ui.js?v=V63"></script>
+<script src="js/19c-score-diario.js?v=V63"></script>
+<script src="js/20-layout.js?v=V63"></script>
+<script src="js/99-main.js?v=V63"></script>
 </body>
 </html>

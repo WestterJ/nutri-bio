@@ -2,6 +2,12 @@
 
 Reúne os antigos arquivos LEIA-ME (mais recente primeiro). Novas versões: acrescentar no topo.
 
+## V63 — valores da TACO no catálogo (16/12/2026)
+- O catálogo de alimentos do Cardápio e das sugestões passa a usar os valores da TACO 4ª ed. (NEPA/UNICAMP) para 26 itens (arroz, feijão, ovo, pão, batatas, frango, carnes, queijos etc.). Antes eram valores aproximados.
+- Correção importante: batata inglesa cozida estava com os valores da batata-doce (77 → 52 kcal por 100 g).
+- Os itens sem linha na TACO (industrializados, receitas, tilápia, macarrão cozido) mantêm o valor anterior; veja FONTES_ALIMENTOS.md com a fonte de cada um.
+- Os cálculos de score não mudaram; só mudam as calorias/macros dos itens do plano e das sugestões.
+
 ## V62 — base comum (15/12/2026)
 - Fonte Inter e cores da família de apps (westterj.github.io/core); menu lateral marinho com o item ativo marcado em dourado; "Novo lançamento" em verde (destaque do Diário).
 - Ícones desenhados no menu, na barra inferior e no botão de tema, no lugar dos emojis.

@@ -155,3 +155,6 @@ Indique o arquivo ou a área: "Em `04-diario.js`, …" ou "Na aba Treinos, …".
 
 ## Backend
 Os scripts SQL e a função de IA ficam no repositório privado `nutri-apps-backend` (pasta `supabase/`). Mudanças no banco: nova migração lá.
+
+## V63
+- Catálogo `CAT` (19a): valores da TACO 4ª ed. para 26 itens; fontes por item em `FONTES_ALIMENTOS.md`. Batata inglesa corrigida (52 kcal/100 g).
