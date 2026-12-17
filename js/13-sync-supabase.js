@@ -1,6 +1,6 @@
 // 13-sync-supabase.js — Sincronização Supabase: leitura, gravação condicional, conflitos, polling e sessão do usuário
 "use strict";
-(self.__mods=self.__mods||{})['13-sync-supabase.js']='V63';
+(self.__mods=self.__mods||{})['13-sync-supabase.js']='V64';
 
   // --- Supabase: login por e-mail/senha e sincronização automática protegida por RLS ---
   function readSupabaseForm() {
@@ -256,6 +256,6 @@
   };
   $('#btn-supabase-sync').onclick = () => syncSupabaseNow(true);
   $('#btn-supabase-logout').onclick = async () => {
-    try { if(supabaseClient) await supabaseClient.auth.signOut(); supabaseUser=null; if (window.NutriUsuarios) window.NutriUsuarios.reset(); cloudProvider='local'; localStorage.setItem('nutri_cloud_provider','local'); updateCloudStatusPill(); lockApp(); setAuthMessage('Você saiu da conta. Entre novamente para acessar seus registros.','info'); }
+    try { if(supabaseClient) await supabaseClient.auth.signOut({scope:'local'}); supabaseUser=null; if (window.NutriUsuarios) window.NutriUsuarios.reset(); cloudProvider='local'; localStorage.setItem('nutri_cloud_provider','local'); updateCloudStatusPill(); lockApp(); setAuthMessage('Você saiu da conta. Entre novamente para acessar seus registros.','info'); }
     catch(err) { showToast('Erro ao sair: '+err.message); }
   };
