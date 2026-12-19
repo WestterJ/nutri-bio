@@ -1,5 +1,10 @@
 # Diário Nutricional — histórico de versões
 
+## V65 — 19/12/2026
+- Relatório e leitura de bioimpedância esperam até 120 s (antes 90 s). Vários relatórios passavam de 90 s e davam erro, embora a IA respondesse.
+- PDF vazio (arquivo do Drive ou iCloud que não está baixado no aparelho) agora mostra uma mensagem clara, em vez do erro técnico do Gemini.
+- Junto com a função de IA v17: Texto IA e Foto IA usam primeiro o modelo leve, que já respondia quase todas as vezes, e o modelo principal fica de reserva.
+
 ## V64 — 17/12/2026
 - "Sair" desconecta só este navegador (scope local). Antes, sair derrubava a sessão em todos os aparelhos.
 - Trocar a senha continua desconectando todos os aparelhos, por segurança.
