@@ -1,6 +1,6 @@
 // 05-ia-refeicao.js — IA da refeição: Texto IA e Foto IA (Gemini via função Supabase)
 "use strict";
-(self.__mods=self.__mods||{})['05-ia-refeicao.js']='V66';
+(self.__mods=self.__mods||{})['05-ia-refeicao.js']='V67';
 
   // A estimativa deve usar a API; não inventa uma refeição nem soma palavras-chave offline.
   const GEMINI_MODEL = 'gemini-3.8-flash';
@@ -200,7 +200,7 @@
       throw Object.assign(new Error('IA não liberada para esta conta. Peça ao administrador para liberar.'), { status: 403 });
     }
     const tipo = opcoes.tipo || (payload && payload.modo === 'relatorio' ? 'relatorio' : 'outro');
-    const timeoutMs = opcoes.timeoutMs || (tipo === 'relatorio' ? 120000 : IA_TIMEOUT_REFEICAO_MS); // V66: 90 → 120 s (o relatório leva de 35 a 80 s e às vezes passava de 90)
+    const timeoutMs = opcoes.timeoutMs || (tipo === 'relatorio' ? 120000 : IA_TIMEOUT_REFEICAO_MS); // V67: 90 → 120 s (o relatório leva de 35 a 80 s e às vezes passava de 90)
     const sinal = opcoes.signal;
     const inicio = Date.now();
     let tamanhoKb = null;
