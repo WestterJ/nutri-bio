@@ -1,5 +1,9 @@
 # Diário Nutricional — histórico de versões
 
+## V67 — 19/12/2026
+- Configurações > Backup e Arquivos: novo botão "Versões guardadas na nuvem". Mostra as cópias do backup automático com data e contagem (registros, treinos, medidas, bioimpedâncias), a diferença em relação à versão atual e um botão Restaurar.
+- Restaurar guarda antes a versão atual ("Antes de uma restauração"), então pode ser desfeito. Os outros aparelhos recebem a versão restaurada pela sincronização normal.
+
 ## V66 — 19/12/2026
 - Excluir análise da IA pede confirmação na janela do design comum (core/js/dialogs.js), não na caixa do navegador.
 

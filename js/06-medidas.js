@@ -1,6 +1,6 @@
 // 06-medidas.js — Aba Medidas: tabela, modal e salvamento
 "use strict";
-(self.__mods=self.__mods||{})['06-medidas.js']='V66';
+(self.__mods=self.__mods||{})['06-medidas.js']='V67';
 
   window.salvarCelulaMedida = function(id, campo, val) {
     const m = state.medidas.find(x => x.id === id);
