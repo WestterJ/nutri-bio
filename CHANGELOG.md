@@ -1,5 +1,8 @@
 # Diário Nutricional — histórico de versões
 
+## V66 — 19/12/2026
+- Excluir análise da IA pede confirmação na janela do design comum (core/js/dialogs.js), não na caixa do navegador.
+
 ## V65 — 19/12/2026
 - Relatório e leitura de bioimpedância esperam até 120 s (antes 90 s). Vários relatórios passavam de 90 s e davam erro, embora a IA respondesse.
 - PDF vazio (arquivo do Drive ou iCloud que não está baixado no aparelho) agora mostra uma mensagem clara, em vez do erro técnico do Gemini.
