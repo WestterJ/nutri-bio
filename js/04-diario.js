@@ -1,6 +1,6 @@
 // 04-diario.js — Aba Diário: filtros, KPIs, tabela editável, modal de registro e salvamento
 "use strict";
-(self.__mods=self.__mods||{})['04-diario.js']='V67';
+(self.__mods=self.__mods||{})['04-diario.js']='V68';
 
   // Refeição sem estimativa: tem alimentos descritos, mas sem calorias estimadas (mesmo critério da análise de IA).
   function semEstimativa(r) { return !(+r.calorias > 0) && String(r.alimentos || '').trim() !== ''; }
@@ -98,12 +98,12 @@
       <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#003a70]" title="Refeições registradas no período filtrado">
         <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Lançamentos</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${totalReg}</div>
-        <span class="text-xs text-emerald-600 font-medium">no período</span>
+        <span class="text-xs text-emerald-700 font-medium">no período</span>
       </div>
       <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#ffc20e]" title="Média de calorias por dia no período. Meta: ${state.metas.calorias} kcal/dia">
         <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Calorias / Dia</span>
         <div class="text-2xl font-bold text-slate-800 mt-1">${mediaCal} <span class="text-sm font-normal text-slate-500">kcal</span></div>
-        <span class="text-xs text-amber-600 font-medium">meta ${state.metas.calorias}</span>
+        <span class="text-xs text-amber-700 font-medium">meta ${state.metas.calorias}</span>
       </div>
       <div class="kpi-card bg-white border border-slate-200 p-4 rounded-2xl shadow-sm border-l-4 border-l-[#0a5cad]" title="Média de proteínas por dia no período. Meta: ${state.metas.proteinas} g/dia">
         <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Proteínas / Dia</span>

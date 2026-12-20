@@ -1,8 +1,8 @@
-// 21-versoes.js — V67: versões guardadas na nuvem (backup automático) e restauração pelo próprio app.
+// 21-versoes.js — V68: versões guardadas na nuvem (backup automático) e restauração pelo próprio app.
 // Funções do banco: dados_versoes_listar('nutri') e dados_versoes_restaurar('nutri', id).
 // A restauração guarda antes a versão atual (motivo antes_restaurar), então pode ser desfeita.
 "use strict";
-(self.__mods=self.__mods||{})['21-versoes.js']='V67';
+(self.__mods=self.__mods||{})['21-versoes.js']='V68';
 
   const VERSAO_MOTIVO = {
     atual: 'Versão atual', periodico: 'Cópia automática', inicial: 'Primeira cópia',

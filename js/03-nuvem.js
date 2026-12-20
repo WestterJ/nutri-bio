@@ -1,6 +1,6 @@
 // 03-nuvem.js — Indicador de nuvem, saveCloud, provedores legados (Apps Script, Google Drive, OneDrive), conflito e loadData
 "use strict";
-(self.__mods=self.__mods||{})['03-nuvem.js']='V67';
+(self.__mods=self.__mods||{})['03-nuvem.js']='V68';
 
   function updateCloudStatusPill() {
     const pill = $('#btn-cloud-status');
@@ -41,7 +41,7 @@
       pill.className = "text-xs px-3 py-1 rounded-full bg-blue-700 text-white border border-blue-500 font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-sm transition-all hover:bg-blue-600";
       icon.textContent = "☁️"; text.textContent = "OneDrive (/apps/dados)";
     } else {
-      pill.className = "text-xs px-3 py-1 rounded-full bg-amber-600 text-white border border-amber-500 font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-sm transition-all hover:bg-amber-500";
+      pill.className = "text-xs px-3 py-1 rounded-full bg-amber-700 text-white border border-amber-500 font-medium whitespace-nowrap shrink-0 flex items-center gap-1.5 shadow-sm transition-all hover:bg-amber-500";
       icon.textContent = "💾"; text.textContent = "Armazenamento Local";
     }
   }

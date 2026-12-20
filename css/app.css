@@ -93,6 +93,7 @@
     html.dark .border-slate-300 { border-color: #475569; }
     html.dark .border-slate-400, html.dark .border-slate-500 { border-color: #64748b; }
     html.dark .text-slate-900, html.dark .text-slate-800 { color: #f1f5f9; }
+    html.dark .bg-\[\#ffc20e\] { color: #0f172a; } /* V68: botões dourados mantêm texto escuro no tema escuro */
     html.dark .text-slate-700 { color: #e2e8f0; }
     html.dark .text-slate-600 { color: #cbd5e1; }
     html.dark .text-slate-500 { color: #94a3b8; }

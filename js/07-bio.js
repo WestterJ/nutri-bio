@@ -1,6 +1,6 @@
 // 07-bio.js — Aba Bioimpedância: tabela, modal e importação de PDF por IA
 "use strict";
-(self.__mods=self.__mods||{})['07-bio.js']='V67';
+(self.__mods=self.__mods||{})['07-bio.js']='V68';
 
   window.salvarCelulaBio = function(id, campo, val) {
     const b = state.bio.find(x => x.id === id);
@@ -83,7 +83,7 @@
     $('#bio-ia-lista').classList.add('hidden'); $('#btn-bio-ia-importar').classList.add('hidden');
     try {
       const dataURL = await lerArquivoComoDataURL(file);
-      // V67: alguns seletores (Drive, iCloud) entregam o PDF vazio quando ele não está baixado no aparelho.
+      // V68: alguns seletores (Drive, iCloud) entregam o PDF vazio quando ele não está baixado no aparelho.
       if (!file.size || !(dataURL.split(',')[1] || '').length) throw new Error('O PDF chegou vazio. Baixe o arquivo para o aparelho (ou abra-o uma vez) e selecione de novo.');
       const props = { data: { type: 'STRING', description: 'Data e hora do exame: AAAA-MM-DDTHH:mm (sem hora: só AAAA-MM-DD).' } };
       BIO_CAMPOS.forEach(c => props[c] = { type: 'NUMBER' });
@@ -92,7 +92,7 @@
         contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'application/pdf', data: dataURL.split(',')[1] } }, { text: 'Extraia todas as avaliações de bioimpedância deste PDF.' }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.1, maxOutputTokens: 1800, responseSchema: { type: 'OBJECT', properties: { observacoes: { type: 'STRING' }, registros: { type: 'ARRAY', items: { type: 'OBJECT', properties: props, required: ['data', 'peso'] } } }, required: ['observacoes', 'registros'] } }
       };
-      const resp = await chamarNutriGemini(payload, { tipo: 'bio', timeoutMs: 120000 }); // V67: 90 → 120 s
+      const resp = await chamarNutriGemini(payload, { tipo: 'bio', timeoutMs: 120000 }); // V68: 90 → 120 s
       pararRelogio();
       const json = await resp.json();
       const txt = json?.candidates?.[0]?.content?.parts?.find(p => typeof p?.text === 'string')?.text;

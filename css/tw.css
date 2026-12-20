@@ -873,8 +873,8 @@
   .bg-amber-500 {
     background-color: var(--color-amber-500);
   }
-  .bg-amber-600 {
-    background-color: var(--color-amber-600);
+  .bg-amber-700 {
+    background-color: var(--color-amber-700);
   }
   .bg-blue-50 {
     background-color: var(--color-blue-50);
@@ -1158,9 +1158,6 @@
   .text-\[\#003a70\] {
     color: #003a70;
   }
-  .text-amber-600 {
-    color: var(--color-amber-600);
-  }
   .text-amber-700 {
     color: var(--color-amber-700);
   }
@@ -1181,9 +1178,6 @@
   }
   .text-blue-800 {
     color: var(--color-blue-800);
-  }
-  .text-emerald-600 {
-    color: var(--color-emerald-600);
   }
   .text-emerald-700 {
     color: var(--color-emerald-700);
