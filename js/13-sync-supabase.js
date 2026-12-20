@@ -1,6 +1,6 @@
 // 13-sync-supabase.js — Sincronização Supabase: leitura, gravação condicional, conflitos, polling e sessão do usuário
 "use strict";
-(self.__mods=self.__mods||{})['13-sync-supabase.js']='V68';
+(self.__mods=self.__mods||{})['13-sync-supabase.js']='V69';
 
   // --- Supabase: login por e-mail/senha e sincronização automática protegida por RLS ---
   function readSupabaseForm() {
@@ -241,6 +241,7 @@
     try {
       const client=readSupabaseForm(); const email=$('#config-supabase-email').value.trim(); const password=$('#config-supabase-password').value;
       if(!email || !password) throw new Error('Informe e-mail e senha.');
+      if(password.length<8) throw new Error('Use uma senha com pelo menos 8 caracteres.');
       const {data,error}=await client.auth.signUp({email,password}); if(error) throw error;
       if(data.session) await applySupabaseSession(data.session,true);
       else showToast('Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre.');

@@ -1,6 +1,6 @@
 // 04-diario.js — Aba Diário: filtros, KPIs, tabela editável, modal de registro e salvamento
 "use strict";
-(self.__mods=self.__mods||{})['04-diario.js']='V68';
+(self.__mods=self.__mods||{})['04-diario.js']='V69';
 
   // Refeição sem estimativa: tem alimentos descritos, mas sem calorias estimadas (mesmo critério da análise de IA).
   function semEstimativa(r) { return !(+r.calorias > 0) && String(r.alimentos || '').trim() !== ''; }

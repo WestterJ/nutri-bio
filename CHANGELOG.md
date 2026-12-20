@@ -1,5 +1,8 @@
 # Diário Nutricional — histórico de versões
 
+## V69 — 20/12/2026
+- Senha nova com no mínimo 8 caracteres (cadastro e troca de senha). Quem já tem senha de 6 continua entrando normalmente.
+
 ## V68 — 19/12/2026
 - Acessibilidade: seletor de período e campo de busca com nome para leitor de tela; caixas dos filtros maiores (20 px).
 
